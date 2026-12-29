@@ -1,0 +1,1458 @@
+\documentclass[11pt]{article}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor,float,booktabs,longtable}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={Density and current determine an invariant measure of the geodesic flow},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pib}{\partial}
+\newcommand{\dbar}{\bar\partial}
+
+\title{\bfseries Density and current determine an invariant measure\\ of the geodesic flow on a surface}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a closed oriented surface with ergodic geodesic flow, a finite signed invariant measure on the unit tangent bundle
+is zero if its density and its current on the surface are zero. So an invariant probability measure is determined by
+these two, and among time reversible measures by its density alone. No regularity is assumed; the case of the uniform
+density is a theorem of X.~Han. It follows that the limits of position densities of real eigenfunctions determine the
+limits of their microlocal lifts, and that the functions $f(x)+\alpha_x(v)+Xu$ are uniformly dense. The theorem holds
+for ergodic magnetic flows too. Without ergodicity it fails on every torus with a Liouville metric, yet on the sphere it
+holds for every metric. The dependence on the data is not H\"older: in negative curvature its modulus of continuity is
+at best logarithmic, and in any dimension this is so for any finite number of fibre moments.
+On closed hyperbolic surfaces there is a modulus: if the densities and currents are $t$-close, the measures are
+$C/\sqrt{\log(1/t)}$-close.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{nt:flow}Let $(M,g)$ be a closed oriented Riemannian surface, $SM$ its unit tangent bundle, $g_t$ the geodesic flow with generator
+$X$, $\pi:SM\to M$ the projection, and $L$ Liouville measure normalised to mass one. An invariant measure $\nu$ lives on
+a three dimensional space. What can one recover from two objects on the surface itself, its \emph{density} $\pi_*\nu$
+and its \emph{current}\phantomsection\label{nt:dens}
+\[
+J_\nu(\alpha)=\int_{SM}\alpha_x(v)\,d\nu(x,v),\qquad \alpha \text{ a smooth $1$-form on } M\ ?
+\]
+The first says how often the orbits described by $\nu$ visit each region, the second in which mean direction they
+cross it (\cref{fig:fibre}). We prove that on a surface with ergodic geodesic flow these two determine $\nu$. In the language of kinetic theory:
+for a stationary gas of unit speed particles moving freely on such a surface, the density and the current determine
+every higher moment of the velocity distribution.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[rounded corners=14pt,fill=black!4] (-3.2,-1.3) -- (2.6,-1.6) -- (3.4,0.2) -- (-2.3,0.6) -- cycle;
+\node at (2.5,-1.1) {$M$};
+\fill (0,-0.5) circle (2pt) node[below] {$x$};
+\draw[dashed] (0,-0.5) -- (0,1.5);
+\draw[thick] (0,2.4) circle (0.9);
+\foreach \a/\w in {20/0.55,50/0.8,75/0.45,200/0.25,320/0.3}{
+  \draw[line width=1.6pt,blue!60!black] ($(0,2.4)+(\a:0.9)$) -- ($(0,2.4)+(\a:0.9+\w)$);}
+\node[right] at (1.5,3.3) {fibre measure $\tau_x$ on the circle of directions};
+\draw[-{Latex},thick,red!70!black] (0,2.4) -- ($(0,2.4)+(52:0.55)$);
+\node[right] at (1.5,2.5) {current: its first moment $\int v\,d\tau_x$};
+\node[right] at (1.5,1.7) {density: its total mass $\tau_x(S_xM)$};
+\end{tikzpicture}
+\caption{Over each point of the surface an invariant measure puts a measure on the circle of directions. The density
+keeps the total mass, the current keeps the first Fourier mode, and everything else is forgotten.}
+\label{fig:fibre}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+Suppose the geodesic flow is ergodic for $L$, for instance $g_t$ Anosov. If $\nu$ is a finite signed $g_t$-invariant
+measure on $SM$ with $\pi_*\nu=0$ and $J_\nu=0$, then $\nu=0$.
+\end{theorem}
+
+Two invariant probability measures with the same density and the same current are therefore equal. Time reversal
+$R(x,v)=(x,-v)$\phantomsection\label{nt:rev} keeps the density and changes the sign of the current, so both pieces of data are needed
+(\cref{fig:reverse}), and one gets:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\foreach \dx/\lab/\dir in {0/{$\mu_\gamma$}/1, 5.6/{$R_*\mu_\gamma$}/-1}{
+  \begin{scope}[xshift=\dx cm]
+  \draw[fill=black!4] (0,0) ellipse (2.2 and 1.35);
+  \draw[thick,blue!60!black,decoration={markings,mark=at position 0.18 with {\arrow{Latex}},mark=at position 0.68 with {\arrow{Latex}}},postaction={decorate}]
+    plot[domain=0:360,samples=100,variable=\t] ({1.5*cos(\dir*\t)},{0.75*sin(2*\dir*\t)});
+  \node at (0,-1.75) {\lab};
+  \end{scope}}
+\node at (2.8,0) {$\neq$};
+\end{tikzpicture}
+\caption{The same closed geodesic run in the two directions: two invariant measures with one density and opposite
+currents (a schematic drawing of a closed curve with a self-intersection).}
+\label{fig:reverse}
+\end{figure}
+
+\begin{corollary}\label{cor:rev}
+Under the assumption of \cref{thm:main}, invariant probability measures $\mu_1,\mu_2$ satisfy
+$\pi_*\mu_1=\pi_*\mu_2$ if and only if $\mu_1+R_*\mu_1=\mu_2+R_*\mu_2$. In particular, among the invariant
+probability measures with $R_*\mu=\mu$, a measure is determined by its density.
+\end{corollary}
+\begin{proof}
+The measure $(\mu_i+R_*\mu_i)/2$ is invariant, because $R$ conjugates $g_t$ with $g_{-t}$. It has the density of $\mu_i$,
+and zero current because $J_{R_*\mu}=-J_\mu$. Apply \cref{thm:main} to the difference. The converse holds because
+$\pi\circ R=\pi$.
+\end{proof}
+
+\begin{corollary}[Han \cite{Han}]\label{cor:han}
+Under the assumption of \cref{thm:main}, if $\pi_*\mu$ is normalised area for an invariant probability measure $\mu$,
+then $\mu=L$.
+\end{corollary}
+\begin{proof}
+By \cref{cor:rev}, $(\mu+R_*\mu)/2=L$. Since $L$ is ergodic it is an extreme point of the invariant probabilities, so
+$\mu=L$.
+\end{proof}
+
+\paragraph{Earlier work.} \Cref{cor:han} is the two dimensional case of a conjecture of Katok, Knieper and Weiss \cite[Conjecture~3]{KKW}, proved by Han
+\cite[Theorem~1.1]{Han} on complete oriented surfaces of finite area with ergodic geodesic flow. In \cref{sec:nc} we remove compactness
+from \cref{thm:main}, which gives his theorem in that generality and also covers some surfaces of infinite area. On closed hyperbolic surfaces we give a rate in this statement
+(\cref{thm:rate}). His proof uses a function holomorphic in the fibre
+whose real part is positive, and the positivity is what a difference of two measures does not have. Flaminio
+\cite{Flaminio} showed that on a positively curved sphere an invariant distribution with even fibre modes is determined
+by its projection, and Sutton \cite[Theorem~1.3]{Sutton} that this fails on the spheres $S^{2n}$, $n\ge2$. Without ergodicity, Liu and Ur\'es prove that for a bumpy metric on a closed surface an
+invariant probability measure $\mu$ with $R_*\mu=\mu$ and $\pi_*\mu$ normalised area has full support
+\cite[Theorem~C]{LiuUres}. Ledrappier and
+Lindenstrauss \cite{LL} studied the dimension of $\pi_*\mu$ on surfaces; see also \cite{HJJL}. 
+
+\subsection*{Why it is true}
+Three facts fit together. First, the commutator of $X$ with the Hilbert transform $H$ in the fibres
+\cite{PestovUhlmann} takes values in functions of the form $f(x)+\alpha_x(v)$, which are functions that
+$\nu$ does not see; so $H\nu$ is again invariant. Second, ergodicity makes the pointwise values of $H\nu$ constant.
+Third, over a point of $M$ the pair formed by the fibre measure and its conjugate function is the boundary value of one
+holomorphic function on the disc, and a theorem of Smirnov \cite[Theorem~2.11]{Duren} forbids a nonzero such function when the conjugate function
+is constant and the total mass is zero. Between the first and second facts there is real work, because $H\nu$ is only a
+distribution, that is, a continuous linear form on smooth functions. \Cref{sec:notation} fixes notation,
+\cref{sec:smooth,sec:comm,sec:point,sec:hardy} are the four steps of \cref{fig:plan}, \cref{sec:cons} draws the
+consequences and \cref{sec:assume} shows what each assumption does.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=7mm, box/.style={draw,rounded corners,align=center,inner sep=5pt,text width=10.5cm}]
+\node[box] (a) {$\nu$ invariant, no density, no current};
+\node[box,below=of a] (b) {\cref{sec:smooth}: every fibre mode of $\nu$ is smooth, so $\pi_*|\nu|$ has a density};
+\node[box,below=of b] (c) {\cref{sec:comm}: $X(H\nu)=0$ as distributions};
+\node[box,below=of c] (d) {\cref{sec:point}: the pointwise conjugate function $h$ is invariant, hence constant};
+\node[box,below=of d] (e) {\cref{sec:hardy}: a Hardy space argument gives $\nu=0$};
+\foreach \u/\w in {a/b,b/c,c/d,d/e}{\draw[-{Latex},thick] (\u) -- (\w);}
+\end{tikzpicture}
+\caption{The plan of the proof. The hypothesis on the density and the current is used in the first two boxes and in
+the last, ergodicity only in the fourth.}
+\label{fig:plan}
+\end{figure}
+
+\section{Operators on the unit tangent bundle}\label{sec:notation}
+
+We work in a chart $U$ of isothermal coordinates, $g=e^{2\lambda}(dx_1^2+dx_2^2)$, with $\theta$ the angle of $v$ to
+$\partial_{x_1}$, so that $SU=U\times S^1$.\phantomsection\label{nt:chart} Put $\pib=(\partial_1-i\partial_2)/2$ and $\dbar=(\partial_1+i\partial_2)/2$.
+Then $X=\eta_++\eta_-$ with
+\[
+\eta_+=e^{-\lambda}e^{i\theta}\big(\pib+i(\pib\lambda)\partial_\theta\big),\qquad
+\eta_-=e^{-\lambda}e^{-i\theta}\big(\dbar-i(\dbar\lambda)\partial_\theta\big),
+\]
+the operators of Guillemin and Kazhdan \cite{GK}.\phantomsection\label{nt:eta} A function on $SM$ has \emph{degree $k$} if in every such chart it is
+$\varphi(x)e^{ik\theta}$; $\eta_\pm$ change the degree by $\pm1$. \phantomsection\label{nt:hilbert}The \emph{fibre Hilbert transform} $H$ multiplies
+degree $k$ by $-i\sgn k$, with $\sgn0=0$, and $X_\perp$ denotes the derivative in the direction $(Jv,0)$, $J$ the
+rotation by a right angle. Averages over $M$ use area normalised to mass one, $dx$, and over a fibre $d\theta/2\pi$, so
+that $dL=dx\,d\theta/2\pi$. Distributions are identified with measures relative to these.
+
+For a measure $\nu$ on $SM$ and $j\in\Z$ let $\mu_j=\pi_*(e^{ij\theta}\nu)$, a complex measure on $U$.\phantomsection\label{nt:mu} The density of
+$\nu$ is $\mu_0$, and its current is carried by $\mu_1$ and $\mu_{-1}$. The hypotheses of \cref{thm:main} say
+\begin{equation}\label{eq:hyp}
+\mu_{-1}=\mu_0=\mu_1=0 .
+\end{equation}
+It is enough to treat real $\nu$.
+
+\section{Every fibre mode is smooth}\label{sec:smooth}
+
+Invariance links neighbouring fibre modes by an elliptic equation, so no mode of $\nu$ can be singular.
+
+
+Invariance means $\int_{SM}Xu\,d\nu=0$ for smooth $u$. Take $u=\varphi(x)e^{im\theta}$ with $\varphi$ supported in $U$:
+\[
+\int e^{-\lambda}(\pib\varphi-m\varphi\,\pib\lambda)\,d\mu_{m+1}+
+\int e^{-\lambda}(\dbar\varphi+m\varphi\,\dbar\lambda)\,d\mu_{m-1}=0 .
+\]
+\phantomsection\label{nt:sigma}With $\sigma_j=e^{-\lambda}\mu_j$ this says, in the sense of distributions,
+\begin{equation}\label{eq:rec}
+e^{-m\lambda}\,\pib\big(e^{m\lambda}\sigma_{m+1}\big)=-e^{m\lambda}\,\dbar\big(e^{-m\lambda}\sigma_{m-1}\big),
+\qquad m\in\Z .
+\end{equation}
+Here a measure acts on functions of the chart by $\phi\mapsto\int\phi\,d\sigma$, and the derivatives are those of the
+chart.
+
+\begin{lemma}\label{lem:smooth}
+Under \eqref{eq:hyp} every $\mu_j$ has a smooth density. Consequently $\pi_*|\nu|$ is absolutely continuous.
+\end{lemma}
+\begin{proof}
+Induction on $j\ge1$, two steps at a time (\cref{fig:ladder}). Suppose $\sigma_{m-1}$ is smooth, which holds for $m=1$
+and $m=2$ by \eqref{eq:hyp}. By \eqref{eq:rec}, $\pib(e^{m\lambda}\sigma_{m+1})$ is smooth. The operator $\pib$ is
+elliptic, so $\sigma_{m+1}$ is smooth. For negative $j$ solve \eqref{eq:rec} for $\sigma_{m-1}$, starting from $m=-1$
+and $m=-2$, and use that $\dbar$ is elliptic.
+
+Let $N\subset U$ have area zero. Then $\mu_j(B)=0$ for every Borel set $B\subset N$ and every $j$. By uniqueness of
+Fourier series on the circle, $\nu(B\times A)=0$ for every Borel set $A$ of directions. So $\nu$ vanishes on
+$\pi^{-1}(N)$.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\foreach \k in {-4,-3,-2,2,3,4}{\node[circle,draw,minimum size=8mm,inner sep=0pt] (n\k) at (1.35*\k,0) {$\mu_{\k}$};}
+\foreach \k in {-1,0,1}{\node[circle,draw,fill=black!15,minimum size=8mm,inner sep=0pt] (n\k) at (1.35*\k,0) {$0$};}
+\foreach \a/\b in {0/2,2/4}{\draw[-{Latex},thick,blue!60!black] (n\a) to[bend left=50] (n\b);}
+\draw[-{Latex},thick,red!70!black] (n1) to[bend right=50] (n3);
+\foreach \a/\b in {0/-2,-2/-4}{\draw[-{Latex},thick,blue!60!black] (n\a) to[bend left=50] (n\b);}
+\draw[-{Latex},thick,red!70!black] (n-1) to[bend right=50] (n-3);
+\node at (-5.4,-1.2) {$\mu_{-4}$, \dots};
+\node at (5.4,-1.2) {\dots, $\mu_4$};
+\node at (0,-1.3) {given by the hypothesis};
+\end{tikzpicture}
+\caption{Equation \eqref{eq:rec} passes smoothness from degree $m-1$ to degree $m+1$. The three grey nodes, the density
+and the current, start both ladders, the even one and the odd one.}
+\label{fig:ladder}
+\end{figure}
+
+\begin{remark}\label{rem:sphere}
+If $M$ is a sphere, with any metric, the induction gives $\mu_j=0$ for all $j$, because at each step
+$e^{m\lambda}\sigma_{m+1}$, $m\ge0$, patches to an antiholomorphic differential of positive degree, the conjugate of a
+holomorphic one, and there is none; the modes of negative index are the complex conjugates of these, $\nu$ being
+real. So there
+\cref{thm:main} needs no ergodicity and holds for distributions. Bohr, Lefeuvre and Paternain run the same induction for
+holomorphic functions on the twistor space of an arbitrary metric on $S^2$ \cite[Proposition~4.9 of the arXiv
+version]{BLP}. For positive curvature the statement is in line with Flaminio's theorem \cite{Flaminio}. There the three
+authors also bound an invariant distribution by its zeroth and first fibre modes, with a loss of one
+derivative \cite[Theorem~1.3 of the arXiv version]{BLP}. So on such spheres the density and current determine the
+measure stably in Sobolev norms, unlike what happens in negative curvature (\cref{prop:noratevar,prop:log}).
+\end{remark}
+
+\section{The conjugate distribution is invariant}\label{sec:comm}
+
+Define the distribution $H\nu$ on $SM$ by $(H\nu)(u)=-\int Hu\,d\nu$, as if $H\nu$ were a function ($H$ is skew adjoint).
+
+\begin{lemma}\label{lem:comm}
+For smooth $u$, $[H,X]u=f(x)+\alpha_x(v)$ with a smooth function $f$ and $1$-form $\alpha$. Consequently, under
+\eqref{eq:hyp}, $X(H\nu)=0$.
+\end{lemma}
+\begin{proof}
+Write $u=\sum u_k$ by degree. The degree $m$ part of $HXu-XHu$ is
+\[
+-i(\sgn m-\sgn(m-1))\,\eta_+u_{m-1}-i(\sgn m-\sgn(m+1))\,\eta_-u_{m+1},
+\]
+and the two differences vanish unless $m\in\{-1,0,1\}$ (\cref{fig:sgn}). What is left is $\eta_+u_0$ in degree $1$,
+$\eta_-u_0$ in degree $-1$, and $\eta_+u_{-1}$, $\eta_-u_1$ in degree $0$. This is the identity of Pestov and Uhlmann
+\cite{PestovUhlmann}. Then $(H\nu)(Xu)=-\int HXu\,d\nu=-\int XHu\,d\nu-\int[H,X]u\,d\nu$. The first integral vanishes by
+invariance and the second by \eqref{eq:hyp}.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4.2cm,xmin=-4.6,xmax=4.6,ymin=-1.5,ymax=1.5,axis lines=middle,xtick={-4,...,4},ytick={-1,1},xlabel={$m$},legend style={at={(1.02,1)},anchor=north west,draw=none}]
+\addplot[only marks,mark=*] coordinates {(-4,-1)(-3,-1)(-2,-1)(-1,-1)(0,0)(1,1)(2,1)(3,1)(4,1)};
+\addlegendentry{$\sgn m$}
+\addplot[only marks,mark=o,mark size=4pt] coordinates {(-4,-1)(-3,-1)(-2,-1)(-1,-1)(0,-1)(1,0)(2,1)(3,1)(4,1)};
+\addlegendentry{$\sgn(m-1)$}
+\end{axis}
+\end{tikzpicture}
+\caption{The signs $\sgn m$ and $\sgn(m-1)$ differ only at $m=0$ and $m=1$. In the same way $\sgn m$ and $\sgn(m+1)$
+differ only at $m=-1$ and $m=0$. So $H$ and $X$ commute except in the three lowest degrees.}
+\label{fig:sgn}
+\end{figure}
+
+\section{From the distribution to its values}\label{sec:point}
+
+By \cref{lem:smooth} there are finite signed measures $\tau_x$ on the circle, defined for almost every $x$, with $\nu=\int\tau_x\,dx$ and $\int|\tau_x|\,dx=\|\nu\|$, the total variation.\phantomsection\label{nt:tau} For $0<r<1$ let $P_r$ be Poisson averaging in
+the fibres and $Q_r=HP_r$.\phantomsection\label{nt:poisson} The functions $P_r\nu$ and $Q_r\nu$ are integrable on $SM$, with
+\[
+Q_r\nu(x,\theta)=\int q_r(\theta-t)\,d\tau_x(t),\qquad q_r(s)=\frac{2r\sin s}{1-2r\cos s+r^2}
+\]
+(\cref{fig:poisson}). As $r\to1$, $q_r(s)$ tends to $\cot(s/2)$, the kernel of $H$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5cm,xmin=-3.14159,xmax=3.14159,ymin=0,ymax=6,samples=240,xlabel={$s$},title={Poisson kernel},legend style={draw=none,font=\footnotesize}]
+\addplot[thick,black!40,domain=-3.14159:3.14159]{(1-0.25)/(1-2*0.5*cos(deg(x))+0.25)}; \addlegendentry{$r=.5$}
+\addplot[thick,blue!60!black,domain=-3.14159:3.14159]{(1-0.49)/(1-2*0.7*cos(deg(x))+0.49)}; \addlegendentry{$r=.7$}
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5cm,xmin=-3.14159,xmax=3.14159,ymin=-8,ymax=8,samples=240,xlabel={$s$},title={conjugate kernel $q_r$},legend style={draw=none,font=\footnotesize},legend pos=south east]
+\addplot[thick,black!40,domain=-3.14159:3.14159]{2*0.5*sin(deg(x))/(1-2*0.5*cos(deg(x))+0.25)}; \addlegendentry{$r=.5$}
+\addplot[thick,blue!60!black,domain=-3.14159:3.14159]{2*0.85*sin(deg(x))/(1-2*0.85*cos(deg(x))+0.7225)}; \addlegendentry{$r=.85$}
+\addplot[thick,dashed,domain=0.24:3.14159]{cot(deg(x/2))}; \addlegendentry{$\cot(s/2)$}
+\addplot[thick,dashed,domain=-3.14159:-0.24,forget plot]{cot(deg(x/2))};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the Poisson kernel. Right: the conjugate kernel $q_r$ and its limit $\cot(s/2)$.}
+\label{fig:poisson}
+\end{figure}
+
+\begin{proposition}\label{prop:const}
+Under \eqref{eq:hyp} and ergodicity, $Q_r\nu$ converges in measure as $r\to1$ to a constant.
+\end{proposition}
+
+The rest of this section proves it. Let $D_r=H-Q_r$.\phantomsection\label{nt:dr} Let $S_\eps$ be a positive smooth approximate identity on $SM$
+with symmetric kernel of the form $c\,\eps^{-3}\chi(d(z,w)^2/\eps^2)$, normalised so that its norm on $L^1$ is at most
+$1+o(1)$. \phantomsection\label{nt:smoothing}For a fixed time $T$ let $S'=U_{-T}S_\eps U_T$, where $U_tw=w\circ g_t$. The smoothing $S'$ is adapted to the
+time $T$: it satisfies $U_TS'=S_\eps U_T$.
+
+\subsection{Weak type}
+On one circle $|\{|Hq|>a\}|\le C\|q\|_1/a$ (Kolmogorov, see \cite[Chapter~4]{Duren}), for functions and for measures. Since $D_r=H(1-P_r)$ and $\|(1-P_r)q\|_1\le2\|q\|_1$, integrating over $x$ gives
+\begin{equation}\label{eq:weak}
+L\{|D_rq|>a\}\le \frac{2C\|q\|_1}{a},\qquad L\{|Q_r\nu|>a\}\le\frac{C\|\nu\|}{a},
+\end{equation}
+uniformly in $r$. \Cref{fig:arc} shows why one cannot do better than weak type.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4.6cm,xmin=-3.14159,xmax=3.14159,ymin=-1.6,ymax=1.6,samples=301,xlabel={$\theta$},legend style={draw=none,font=\footnotesize},legend pos=north west]
+\addplot[thick,black!50,const plot] coordinates {(-3.14159,0)(-1,1)(1,0)(3.14159,0)}; \addlegendentry{$q=1_{[-1,1]}$}
+\addplot[thick,blue!60!black,domain=-3.14159:3.14159]{(1/3.14159265)*ln(abs(sin(deg((x+1)/2))/(sin(deg((x-1)/2))+0.00001)))}; \addlegendentry{$Hq$}
+\end{axis}
+\end{tikzpicture}
+\caption{The conjugate function of the indicator of an arc, $Hq=\frac{1}{\pi}\log\big|\sin\frac{\theta+1}{2}\big/
+\sin\frac{\theta-1}{2}\big|$, has logarithmic singularities at the two ends.}
+\label{fig:arc}
+\end{figure}
+
+\subsection{The commutator of the smoothing with rotations}
+Let $R_s$ rotate the fibres by the angle $s$,\phantomsection\label{nt:rot} and let $k(z,w)$ be the kernel of $S'$, a function of $d(g_{-T}z,g_{-T}w)$.
+Then
+\[
+(S'R_s\nu-R_sS'\nu)(z)=\int\big[k(z,R_sw)-k(R_{-s}z,w)\big]\,d\nu(w).
+\]
+The maps $g_{-T}R_sg_T$ form a smooth family with Lipschitz generating field, so the derivative in $s$ of
+$d(g_{-T}R_sz,g_{-T}R_sw)^2$ is at most $C_Td(g_{-T}z,g_{-T}w)^2$ near the diagonal. Hence the derivative of the kernel
+under the simultaneous rotation is at most $C_T\eps^{-3}$ on a set of $z$ of volume at most $C_T\eps^3$, and
+\begin{equation}\label{eq:comm}
+\|[S',R_s]\nu\|_1\le C_T|s|\,\|\nu\| .
+\end{equation}
+The kernel of $D_r$ is $d_r(s)=\cot(s/2)-q_r(s)=\cot(s/2)\,\dfrac{(1-r)^2}{1-2r\cos s+r^2}$, taken as a principal
+value, and $\int|s\,d_r(s)|\,ds=O(1-r)$ (\cref{fig:dr}). With \eqref{eq:comm},
+\begin{equation}\label{eq:move}
+\|S'D_r\nu-D_rS'\nu\|_1\le C_T(1-r)\|\nu\| .
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5cm,xmin=-3.14159,xmax=3.14159,ymin=-6,ymax=6,samples=300,xlabel={$s$},title={$d_r$},legend style={draw=none,font=\footnotesize},legend pos=south east]
+\addplot[thick,black!40,domain=0.05:3.14159]{cot(deg(x/2))*0.25/(1-cos(deg(x))+0.25)}; \addlegendentry{$r=.5$}
+\addplot[thick,black!40,domain=-3.14159:-0.05,forget plot]{cot(deg(x/2))*0.25/(1-cos(deg(x))+0.25)};
+\addplot[thick,blue!60!black,domain=0.005:3.14159]{cot(deg(x/2))*0.01/(1-1.8*cos(deg(x))+0.81)}; \addlegendentry{$r=.9$}
+\addplot[thick,blue!60!black,domain=-3.14159:-0.005,forget plot]{cot(deg(x/2))*0.01/(1-1.8*cos(deg(x))+0.81)};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5cm,xmin=-3.14159,xmax=3.14159,ymin=0,ymax=2.2,samples=300,xlabel={$s$},title={$|s\,d_r(s)|$},legend style={draw=none,font=\footnotesize}]
+\addplot[thick,black!40,domain=0.02:3.14159]{abs(x*cot(deg(x/2))*0.25/(1-cos(deg(x))+0.25))}; \addlegendentry{$r=.5$}
+\addplot[thick,black!40,domain=-3.14159:-0.02,forget plot]{abs(x*cot(deg(x/2))*0.25/(1-cos(deg(x))+0.25))};
+\addplot[thick,blue!60!black,domain=0.002:3.14159]{abs(x*cot(deg(x/2))*0.01/(1-1.8*cos(deg(x))+0.81))}; \addlegendentry{$r=.9$}
+\addplot[thick,blue!60!black,domain=-3.14159:-0.002,forget plot]{abs(x*cot(deg(x/2))*0.01/(1-1.8*cos(deg(x))+0.81))};
+\end{axis}
+\end{tikzpicture}
+\caption{The difference $d_r$ concentrates at the angle zero, and the area under $|s\,d_r(s)|$ is of order $1-r$. The
+second fact is what \eqref{eq:move} uses.}
+\label{fig:dr}
+\end{figure}
+
+\subsection{The difference disappears}
+\begin{lemma}\label{lem:dr}
+For every $b>0$, $\displaystyle\lim_{r\to1}\limsup_{\eps\to0}L\{|D_rS'\nu|>b\}=0$.
+\end{lemma}
+\begin{proof}
+Write $\nu=qL+\nu_s$ with $\nu_s$ singular with respect to $L$. For the first part, $D_rS'q=H(1-P_r)S'q$, and
+$\|(1-P_r)S'q\|_1\to\|(1-P_r)q\|_1$ as $\eps\to0$, which is small for $r$ near $1$; use \eqref{eq:weak}. For the second,
+take $\delta>0$ and a compact set $E$ with $L(E)=0$ carrying all of $|\nu_s|$ except mass $\delta$. The part off $E$
+contributes at most $C\delta/b$ by \eqref{eq:weak}. The function $S'(\nu_s|_E)$ is supported within $C_T\eps$ of $E$.
+Fix a neighbourhood $N$ of $E$. A point $z$ outside $N$ can reach that support only by a rotation through an angle
+bounded away from zero, where $d_r\to0$ uniformly (\cref{fig:reach}). So the $L^1$ norm of $D_rS'(\nu_s|_E)$ off $N$
+tends to zero. Now let $N$ shrink to $E$, then $\delta\to0$.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[thick] (0,0) circle (1.6);
+\draw[line width=5pt,black!25] (60:1.6) arc (60:92:1.6);
+\draw[line width=2.2pt,black] (68:1.6) arc (68:84:1.6);
+\node[above] at (76:1.75) {$E$ and its neighbourhood $N$};
+\fill (290:1.6) circle (2pt) node[below right] {$z$};
+\draw[-{Latex},thick,blue!60!black] (290:1.05) arc (290:452:1.05);
+\node[left] at (180:1.75) {one fibre};
+\node[right] at (0:1.75) {$|s|\ge s_0(N)$};
+\end{tikzpicture}
+\caption{$D_r$ moves mass only along fibres. From a point outside $N$ the support near $E$ is a definite angle away.}
+\label{fig:reach}
+\end{figure}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:const}}{the proposition}}
+As distributions, $H\nu=Q_r\nu+D_r\nu$, so
+\[
+S'H\nu=S'Q_r\nu+S'D_r\nu .
+\]
+Here $S'Q_r\nu\to Q_r\nu$ in $L^1$ as $\eps\to0$, and by \eqref{eq:move} the second term is $D_rS'\nu$ up to
+$C_T(1-r)$ in $L^1$. With \cref{lem:dr},
+\begin{equation}\label{eq:close}
+\lim_{r\to1}\limsup_{\eps\to0}L\{|S'H\nu-Q_r\nu|>b\}=0\qquad(b>0).
+\end{equation}
+Take $T=0$ and compare two radii through the same function $S_\eps H\nu$: $Q_r\nu$ is Cauchy in measure as $r\to1$. Let
+$h$ be its limit.\phantomsection\label{nt:h} Then \eqref{eq:close} says $S'H\nu\to h$ in measure as $\eps\to0$, for every $T$. By \cref{lem:comm},
+$U_TH\nu=H\nu$, so
+\[
+S_\eps H\nu=S_\eps U_TH\nu=U_T\,(S'H\nu).
+\]
+The left side tends to $h$ and the right side to $U_Th$. So $h=h\circ g_T$ almost everywhere, and by ergodicity $h$ is
+a constant $c$.\qed
+
+\section{The end of the proof}\label{sec:hardy}
+
+For almost every $x$ set
+\[
+F_x(z)=\int\frac{e^{it}+z}{e^{it}-z}\,d\tau_x(t),\qquad |z|<1 .
+\]
+Then $F_x$ is holomorphic,\phantomsection\label{nt:F} $F_x(0)=\tau_x(S^1)=0$ by \eqref{eq:hyp}, and $\operatorname{Im}F_x(re^{i\theta})=Q_r\nu(x,\theta)$.
+As the difference of two functions with positive real part, $F_x$ lies in the Hardy space $H^p$ for every $p<1$. Its
+radial limits therefore exist almost everywhere; the real part tends to the density of the absolutely continuous part of
+$\tau_x$ with respect to $d\theta/2\pi$, which is integrable. The imaginary part tends to $c$: by \cref{prop:const},
+$Q_{r_n}\nu\to c$ almost everywhere on $SM$ along a subsequence. So $F_x-ic$ belongs to $H^p$ and has real, integrable
+boundary values (\cref{fig:disc}). By Smirnov's theorem \cite[Theorem~2.11]{Duren} it belongs to $H^1$, and an $H^1$ function with
+real boundary values is a real constant. Its value at $0$ is $-ic$. Hence $c=0$ and $F_x=0$. Every Fourier coefficient
+of the real measure $\tau_x$ vanishes, so $\tau_x=0$. This proves \cref{thm:main}.\qed
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[thick,fill=black!4] (0,0) circle (2);
+\fill (0,0) circle (2pt) node[below] {$F_x(0)=0$};
+\draw[-{Latex},thick,blue!60!black] (0,0) -- (35:1.98);
+\node[right] at (38:2.2) {$\operatorname{Re}F_x\to d\tau_x^{ac}/(d\theta/2\pi)$};
+\node[right] at (12:2.3) {$\operatorname{Im}F_x\to c$};
+\node at (0,-1.05) {$F_x$ holomorphic};
+\end{tikzpicture}
+\caption{One function on the disc carries the fibre measure in its real part and the conjugate function in its
+imaginary part.}
+\label{fig:disc}
+\end{figure}
+
+\section{Consequences}\label{sec:cons}
+
+\begin{corollary}[stability]\label{cor:stab}
+Under the assumption of \cref{thm:main}, let\phantomsection\label{nt:stab} $\mu_n$ be invariant probability measures, or normalised arcs of geodesics
+with lengths tending to infinity. If the
+densities and the currents of $\mu_n$ converge, then $\mu_n$ converges. If the densities converge, then
+$(\mu_n+R_*\mu_n)/2$ converges.
+\end{corollary}
+\begin{proof}
+Invariant probability measures form a compact set, on which $\mu\mapsto(\pi_*\mu,J_\mu)$ is continuous and, by
+\cref{thm:main}, injective. A continuous injective map of a compact set is a homeomorphism onto its image, and every
+limit of normalised arcs of growing length is invariant. The second statement follows in the same way from
+\cref{cor:rev}.
+\end{proof}
+
+
+\phantomsection\label{nt:norate}%
+The proof gives no rate. On hyperbolic surfaces there is no H\"older rate at all. On closed hyperbolic surfaces there is
+a logarithmic one (\cref{thm:rate}).
+
+\begin{proposition}\label{prop:norate}
+Let $M$ be a closed oriented surface of curvature $-1$ and $N\ge1$. There are a smooth function $F$ on $SM$, a constant
+$C$ and invariant probability measures $\mu_s^+$, $\mu_s^-$, $0<s<1/C$, such that for every function $f$ and every
+$1$-form $\omega$ of class $C^1$ on $M$
+\[
+\Big|\int f\circ\pi\,d(\mu_s^+-\mu_s^-)\Big|\le Cs^{N+1}\|f\|_{C^1},\qquad
+\Big|\int\omega\,d(\mu_s^+-\mu_s^-)\Big|\le Cs^{N+1}\|\omega\|_{C^1},
+\]
+while $\int F\,d(\mu_s^+-\mu_s^-)\ge s/C$.
+\end{proposition}
+So, with distances measured in the dual of $C^1$, no power of the distance between densities and currents bounds the
+distance between the measures (\cref{fig:moduli}).
+\begin{proof}
+The genus of $M$ is at least two, so $M$ carries a holomorphic quadratic differential $q\neq0$. The function
+$\xi(x,v)=q_x(v,v)$ has degree $2$ and $\eta_-\xi=0$. Such a function is the lowest weight vector of a representation of
+the discrete series of $\mathrm{PSL}(2,\R)$ in $L^2(SM)$: the functions $\xi\circ g_t$ lie in a closed space which
+contains degrees $\ge2$ only (\cref{fig:degrees}), and
+\[
+\int_{SM}(\xi\circ g_t)\,\bar\xi\,dL=\|\xi\|^2\cosh^{-4}(t/2).
+\]
+Put $F=\xi+\bar\xi$. If a function $\phi$ on $SM$ has degrees $-1$, $0$, $1$ only, as $f\circ\pi$ and $\omega$ do, then
+$\int\phi\,(F\circ g_t)\,dL=0$ for all $t$. On the other hand (\cref{fig:corr})
+\[
+\kappa=\int_{\R}\int_{SM}F\,(F\circ g_t)\,dL\,dt=2\|\xi\|^2\int_{\R}\cosh^{-4}(t/2)\,dt=\tfrac{16}3\|\xi\|^2>0 .
+\]
+For real $\sigma$ near $0$ let $\mu_\sigma$ be the equilibrium state of the potential $\sigma F$. It is an invariant
+probability measure, and $\mu_0=L$ because in constant curvature Liouville measure is the measure of maximal entropy.
+The pressure is real analytic on H\"older functions and $\mu_\sigma$ is its derivative \cite{ParryPollicott}, so
+$\sigma\mapsto\mu_\sigma$ is analytic with values in the dual of $C^1(SM)$:
+\[
+\mu_\sigma=L+\sigma T_1+\dots+\sigma^NT_N+O(\sigma^{N+1}),\qquad
+T_1(\phi)=\int_{\R}\int_{SM}\phi\,(F\circ g_t)\,dL\,dt .
+\]
+The formula for $T_1$ is that for the derivative of an equilibrium state; the integral converges because correlations
+decay exponentially \cite{Ratner}. Hence $T_1$ vanishes on every $f\circ\pi$ and every $\omega$, while $T_1(F)=\kappa$.
+
+Take $c_0,\dots,c_N$ with $\sum_jc_jj^n$ equal to $1$ for $n=1$ and to $0$ for the other $n\le N$ (a Vandermonde
+system, \cref{fig:vander}). Since $\sum_jc_j=0$, the number $Z=\sum_{c_j>0}c_j$ equals $-\sum_{c_j<0}c_j$, and it is positive. Let
+\[
+\mu_s^+=\frac1Z\sum_{c_j>0}c_j\,\mu_{js},\qquad\mu_s^-=\frac1Z\sum_{c_j<0}(-c_j)\,\mu_{js}.
+\]
+Both are invariant probability measures, and $\mu_s^+-\mu_s^-=Z^{-1}\sum_jc_j\mu_{js}=Z^{-1}\big(sT_1+O(s^{N+1})\big)$.
+\end{proof}
+
+Constant curvature gives the formulas, but the conclusion does not depend on it.
+
+\begin{proposition}\label{prop:noratevar}
+The statement of \cref{prop:norate} holds on every closed oriented surface of negative curvature.
+\end{proposition}
+\begin{proof}
+The genus is again at least two. Take $q$ and $\xi$ as above, so that $\xi$ has degree $2$ and $\eta_-\xi=0$. For smooth
+$G$ on $SM$ of mean zero let $\langle\Pi G,\phi\rangle=\int_{\R}\int_{SM}\phi\,(G\circ g_t)\,dL\,dt$, which converges by
+exponential decay of correlations \cite{Dolgopyat}. This is the operator of Guillarmou \cite{Guillarmou}. The function
+$\zeta=\pi_*\Pi(\xi+\bar\xi)$ on $M$ is smooth and has mean zero, and $\Pi_0\vartheta=\pi_*\Pi(\vartheta\circ\pi)$ is an elliptic
+self-adjoint pseudodifferential operator of order $-1$ which is injective on functions of mean zero
+\cite[Theorems~1.3 and~3.1 of the arXiv version]{Guillarmou}. So $\zeta=\Pi_0\vartheta$ for a smooth $\vartheta$ of mean
+zero. Put
+\[
+F=\xi+\bar\xi-\vartheta\circ\pi,\qquad T_1(\phi)=\langle\Pi F,\phi\rangle .
+\]
+Then $T_1(f\circ\pi)=0$ by the choice of $\vartheta$. Also $T_1(\omega)=0$, because $F$ is even under $v\mapsto-v$, $\omega$ is
+odd, and this reversal turns $g_t$ into $g_{-t}$ (\cref{fig:odd}). Next, $T_1(F)\ge0$. If $T_1(F)=0$, then $\Pi F=0$ and $F=Xu$ with $u$
+smooth \cite[Theorem~1.1 of the arXiv version]{Guillarmou}. In negative curvature such a $u$ has degrees $-1$, $0$, $1$ only \cite{GK}.
+Comparing the parts of degree $2$ gives $\xi=\eta_+u_1$, and therefore
+\[
+\|\xi\|^2=\langle\eta_+u_1,\xi\rangle=-\langle u_1,\eta_-\xi\rangle=0,
+\]
+which is false. So $\kappa=T_1(F)>0$. Now let $\mu_\sigma$ be the equilibrium state of $\Psi+\sigma F$, where $\Psi$ is
+minus the logarithm of the unstable Jacobian per unit time, so that $\mu_0=L$. The rest of the proof of \cref{prop:norate}
+applies word for word.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=4.6cm,ybar,bar width=10pt,xtick={0,1,2,3,4},xmin=-0.6,xmax=4.6,ymin=-3.8,ymax=5,xlabel={$j$},ylabel={$c_j$},axis x line*=bottom]
+\addplot[fill=blue!35,bar shift=0pt] coordinates {(1,4) (3,1.333)};
+\addplot[fill=red!35,bar shift=0pt] coordinates {(0,-2.083) (2,-3) (4,-0.25)};
+\draw[thin] (axis cs:-0.6,0) -- (axis cs:4.6,0);
+\end{axis}
+\end{tikzpicture}
+\caption{The weights for $N=4$: $(-\tfrac{25}{12},4,-3,\tfrac43,-\tfrac14)$. The positive ones make up $\mu_s^+$ and the
+negative ones $\mu_s^-$. They cancel the terms of order $0$, $2$, $3$ and $4$ and keep the term of order $1$.}
+\label{fig:vander}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=4cm,xmin=-8,xmax=8,ymin=-0.45,ymax=0.45,samples=161,xlabel={$t$},ytick=\empty]
+\addplot[thick,draw=blue!60!black,fill=blue!20,domain=0:8]{tanh(x/2)/cosh(x/2)^2}\closedcycle;
+\addplot[thick,draw=red!70!black,fill=red!20,domain=-8:0]{tanh(x/2)/cosh(x/2)^2}\closedcycle;
+\draw[thin] (axis cs:-8,0) -- (axis cs:8,0);
+\end{axis}
+\end{tikzpicture}
+\caption{Why the current vanishes (schematic). For $F$ even and $\omega$ odd under $v\mapsto-v$ the correlation
+$\int\omega\,(F\circ g_t)\,dL$ is an odd function of $t$, so its integral over the line is zero.}
+\label{fig:odd}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm,height=5.2cm,xmin=0,xmax=0.2,ymin=0,ymax=1,samples=201,xlabel={distance of densities and currents},ylabel={distance of measures},legend pos=outer north east,legend style={draw=none,font=\footnotesize},xtick={0,0.05,0.1,0.15,0.2},xticklabels={0,0.05,0.1,0.15,0.2}]
+\addplot[thick,black,domain=0:0.2]{x};\addlegendentry{a Lipschitz bound}
+\addplot[thick,blue!60!black,domain=0.000001:0.2]{x^(1/2)};\addlegendentry{$N=1$}
+\addplot[thick,blue!30!red,domain=0.000001:0.2]{x^(1/4)};\addlegendentry{$N=3$}
+\addplot[thick,red!70!black,domain=0.000001:0.2]{x^(1/9)};\addlegendentry{$N=8$}
+\addplot[thick,black,dashed,domain=0.000001:0.2]{1/ln(1/x)};\addlegendentry{$1/\log(1/x)$}
+\end{axis}
+\end{tikzpicture}
+\phantomsection\label{nt:mixtures}%
+\caption{The curves $y=x^{1/(N+1)}$, up to constants. The pairs $\mu_s^\pm$ have data at distance of order $s^{N+1}$ and
+lie at distance of order $s$, so a modulus of continuity lies above every such curve near zero. The dashed curve is
+the stronger bound of \cref{prop:log}, up to constants.}
+\label{fig:moduli}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\foreach \m in {-6,-5,-4,-3,-2,2,3,4,5,6}{\fill[blue!25] (\m-0.4,0) rectangle (\m+0.4,0.8);\draw (\m-0.4,0) rectangle (\m+0.4,0.8);}
+\foreach \m in {-1,0,1}{\fill[red!30] (\m-0.4,0) rectangle (\m+0.4,0.8);\draw (\m-0.4,0) rectangle (\m+0.4,0.8);}
+\foreach \m in {-6,...,6}{\node[below] at (\m,0) {$\m$};}
+\node[above] at (0,0.85) {density, current};
+\node[above] at (4,0.85) {$\xi\circ g_t$};
+\node[above] at (-4,0.85) {$\bar\xi\circ g_t$};
+\end{tikzpicture}
+\caption{Degrees on a fibre. The translates of $\xi$ and $\bar\xi$ by the flow keep to degrees of absolute value at least
+$2$. A density reads only degree $0$ and a current only degrees $\pm1$.}
+\label{fig:degrees}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=4.6cm,xmin=-8,xmax=8,ymin=0,ymax=1.1,samples=161,xlabel={$t$},ytick={0,0.5,1}]
+\addplot[thick,draw=blue!60!black,fill=blue!20,domain=-8:8]{1/cosh(x/2)^4}\closedcycle;
+\end{axis}
+\end{tikzpicture}
+\caption{The correlation of $\xi\circ g_t$ with $\xi$, divided by $\|\xi\|^2$. Its integral is $8/3$ and not zero, so
+the equilibrium states move at first order in the direction of $F$, while their densities and currents do not.}
+\label{fig:corr}
+\end{figure}
+
+\phantomsection\label{nt:log}%
+With more care the same family shows that the modulus of continuity is at best logarithmic.
+
+\begin{proposition}\label{prop:log}
+Let $M$ be a closed oriented surface of negative curvature. There are a smooth function $F$ on $SM$, a constant $C$
+and, for every large integer $N$, invariant probability measures $P_N$, $Q_N$ such that for every function $f$ and
+every $1$-form $\omega$ of class $C^1$ on $M$
+\[
+\Big|\int f\circ\pi\,d(P_N-Q_N)\Big|\le C2^{-N}\|f\|_{C^1},\qquad
+\Big|\int\omega\,d(P_N-Q_N)\Big|\le C2^{-N}\|\omega\|_{C^1},
+\]
+while $\int F\,d(P_N-Q_N)\ge 1/(CN)$.
+\end{proposition}
+So if $\mathsf m$ is nondecreasing and bounds the distance of two invariant probability measures by $\mathsf m$ of the
+distance of their densities and currents, both in the dual of $C^1$, then $\mathsf m(t)\ge c/\log(1/t)$ for a constant
+$c>0$ and all small $t$. Logarithmic lower bounds occur in many inverse problems; general mechanisms behind them are
+described in \cite{KochRulandSalo}.
+\begin{proof}
+Take $F$, $T_1$, $\kappa=T_1(F)>0$ and $\mu_\sigma$ as in the proof of \cref{prop:noratevar}, and fix a H\"older exponent
+$\alpha$. Through a Markov coding, $\mu_\sigma$ is expressed by the eigenfunction and the eigenmeasure of a transfer
+operator whose weight depends holomorphically on a complex parameter $\sigma$, at a simple isolated eigenvalue
+\cite{ParryPollicott}. So $\sigma\mapsto\mu_\sigma$ extends holomorphically to a disc about $0$ with values in the dual
+of $C^\alpha(SM)$: there are $r>0$, $B$ and $T_n$ with $\mu_\sigma=\sum_nT_n\sigma^n/n!$ and
+$\|T_n/n!\|\le Br^{-n}$. Put $s=r/2$.
+
+Let $\theta_k=(2k-1)\pi/2N$, $\sigma_k=s\sin\theta_k$ and $c_k=(-1)^{k+1}/\big(4Ns\sin^2(\theta_k/2)\big)$ for
+$1\le k\le 2N$. M.~Riesz's interpolation formula \cite{Riesz}, applied to the trigonometric polynomial
+$\theta\mapsto p(s\sin\theta)$ at $\theta=0$, says that
+\[
+p'(0)=\sum_kc_k\,p(\sigma_k)\qquad\text{for every polynomial $p$ of degree at most $N$,}\qquad\sum_k|c_k|=\frac Ns .
+\]
+The case $p=1$ gives $\sum_kc_k=0$. Hence
+\[
+P_N=\frac{2s}N\sum_{c_k>0}c_k\,\mu_{\sigma_k},\qquad Q_N=\frac{2s}N\sum_{c_k<0}(-c_k)\,\mu_{\sigma_k}
+\]
+are invariant probability measures. In $\mu_{\sigma_k}$ the terms with $n>N$ add up to at most
+$B\sum_{n>N}2^{-n}=B2^{-N}$, and the terms with $n\le N$ form a polynomial in $\sigma_k$ whose derivative at $0$ is
+$T_1$. Therefore
+\[
+P_N-Q_N=\frac{2s}N\,T_1+E_N,\qquad\|E_N\|\le 2B\,2^{-N}.
+\]
+Since $T_1$ vanishes on every $f\circ\pi$ and every $\omega$, only $E_N$ is seen by densities and currents, while
+$\int F\,d(P_N-Q_N)\ge 2s\kappa/N-2B\,2^{-N}\|F\|_{C^\alpha}\ge s\kappa/N$ for large $N$.
+\end{proof}
+
+\phantomsection\label{nt:dim}%
+The logarithm is not special to surfaces, nor to densities and currents. Let $M$ be a closed connected Riemannian
+manifold of negative sectional curvature and dimension at least two, with unit tangent bundle $SM$, Liouville
+probability measure $L$ and geodesic flow $g_t$, and let $\ell\ge1$. By a \emph{moment of degree below $2\ell$} we mean
+a function $\phi\in C^1(SM)$ which on every fibre is a polynomial in $v$ of degree less than $2\ell$. For $\ell=1$
+these are the sums $f\circ\pi+\omega$.
+
+\begin{proposition}\label{prop:dim}
+There are a smooth function $F$ on $SM$, a constant $C$ and, for every large integer $N$, invariant probability
+measures $P_N$, $Q_N$ such that
+\[
+\Big|\int\phi\,d(P_N-Q_N)\Big|\le C2^{-N}\|\phi\|_{C^1}
+\]
+for every moment $\phi$ of degree below $2\ell$, while $\int F\,d(P_N-Q_N)\ge 1/(CN)$.
+\end{proposition}
+So no modulus of continuity which passes from finitely many fibre moments to the invariant measure is better than a
+constant times $1/\log(1/t)$.
+\begin{proof}
+Correlations of the flow decay exponentially \cite{Liverani}. So $\langle\Pi G,\phi\rangle=\int_{\R}\int_{SM}\phi\,
+(G\circ g_t)\,dL\,dt$ makes sense for smooth $G$ of mean zero; we put $\Pi1=0$. The operator $\Pi$ is self-adjoint,
+$\Pi G$ is invariant under the flow, and $\Pi$ is nonnegative, since for $G$ of mean zero $\langle\Pi G,G\rangle$ is
+the limit of $T^{-1}\int_{SM}\big(\int_0^TG\circ g_t\,dt\big)^2dL$. For a symmetric tensor $h$ of rank $k$ on $M$ let
+$(\pi_k^*h)(x,v)=h_x(v,\dots,v)$, and let $\pi_{k*}$ be the adjoint of $\pi_k^*$.
+
+There is a smooth symmetric tensor $\Theta\neq0$ of rank $2\ell$ which is trace free and divergence free. On a surface
+take the real part of a holomorphic differential of degree $2\ell$ (on a nonorientable surface, one on the orientation
+cover which is preserved by the deck involution). In dimension three and higher the divergence, from trace free tensors
+of rank $2\ell$ to trace free tensors of rank $2\ell-1$, is underdetermined elliptic, so its kernel is infinite
+dimensional.
+
+Let $\mathcal P=\pi_{2\ell*}(\Pi+1\otimes1)\pi_{2\ell}^*$, where $(1\otimes1)G=\int_{SM}G\,dL$. It maps divergence
+free tensors of rank $2\ell$ to divergence free ones, because $\Pi G$ is invariant, and on them it is self-adjoint and
+elliptic \cite{Guillarmou}, \cite[Section~3]{GuillarmouLefeuvre}. It is also injective there. Indeed, if
+$\mathcal Ph=0$ and $H=\pi_{2\ell}^*h$, then $\langle\Pi H,H\rangle+(\int H\,dL)^2=0$, so $H$ has mean zero and
+$\Pi H=0$. The ray transform is injective on divergence free tensors in negative curvature
+\cite{CrokeSharafutdinov}, and then $\Pi H=0$ forces $h=0$ \cite[Section~3]{GuillarmouLefeuvre}. Hence
+$\mathcal P\Upsilon=\Theta$ for a smooth divergence free tensor $\Upsilon$.
+
+Put $F=\pi_{2\ell}^*\Upsilon$. Pair $\mathcal P\Upsilon=\Theta$ with the symmetrised $\ell$th power of the metric,
+whose pull back is the constant $1$: since $\Theta$ is trace free, $\int F\,dL=0$. So $\pi_{2\ell*}\Pi F=\Theta$. Let
+$T(\phi)=\langle\Pi F,\phi\rangle$. A moment of degree below $2\ell$ is a sum of functions $\pi_k^*h$ with $k<2\ell$.
+If $k$ is even, $\pi_k^*h$ is the pull back of the symmetrised product of $h$ with a power of the metric, a tensor of
+rank $2\ell$ whose pairing with $\Theta$ vanishes. If $k$ is odd, then $F$ is even and $\pi_k^*h$ is odd under
+$v\mapsto-v$, and this reversal turns $g_t$ into $g_{-t}$. So $T$ vanishes on all these moments. Finally
+$\kappa=T(F)\ge0$, and $\kappa=0$ would give $\Pi F=0$ and hence $\Theta=0$. So $\kappa>0$.
+
+Now let $\mu_\sigma$ be the equilibrium state of $\Psi+\sigma F$, with $\Psi$ as in the proof of \cref{prop:noratevar}, so
+that $\mu_0=L$ and the derivative of $\mu_\sigma$ at $\sigma=0$ is $T$. The rest is the proof of \cref{prop:log}, with $T$ in place of $T_1$.
+\end{proof}
+
+\begin{corollary}[real eigenfunctions]\label{cor:eig}
+\phantomsection\label{nt:eigen}Let $M$ be a closed surface with ergodic geodesic flow and $u_j$ real $L^2$ normalised eigenfunctions of the Laplacian
+with eigenvalues tending to infinity. If the measures
+$|u_j|^2dx$ converge to a measure $\sigma$, then the microlocal lifts of $u_j$ converge, to the only invariant
+probability measure $\mu$ with $R_*\mu=\mu$ and $\pi_*\mu=\sigma$.
+\end{corollary}
+\begin{proof}
+Every limit of the lifts is a probability measure on the compact space $SM$, invariant by Egorov's theorem and unchanged
+by $R$ because the Wigner distribution of a real function is even in the momentum \cite{Zworski}; its density is
+$\sigma$. By \cref{cor:rev} there is at most one such measure.
+\end{proof}
+
+For uniform $\sigma$ this is Han's equivalence of equidistribution in the physical and in the phase space
+\cite{Han}, which he proves for complex eigenfunctions too \cite[Theorem~1.4]{Han}. The corollary does not say which $\sigma$ occur.
+
+For complex eigenfunctions the density is not enough to fix the limit, and the probability current supplies the rest
+(\cref{fig:current}).
+
+\begin{corollary}[complex eigenfunctions]\label{cor:cur}
+Let $M$ be a closed surface with ergodic geodesic flow and let $u_j$ be $L^2$ normalised eigenfunctions, $-h_j^2\Delta u_j=u_j$
+with $h_j\to0$. Suppose that the densities $|u_j|^2dx$ converge to a measure $\sigma$ and that the probability currents
+$h_j\operatorname{Im}(\bar u_j\nabla u_j)\,dx$ converge weakly to a vector valued measure $J$, with the same $h_j$ as in the equation. Then the microlocal lifts of
+$u_j$ converge, to the only invariant probability measure with density $\sigma$ and current $J$.
+\end{corollary}
+\begin{proof}
+A limit $\mu$ of a subsequence of the lifts is an invariant probability measure on $SM$ with density $\sigma$
+\cite{Zworski}. The current of $\mu$ is $J_\mu(\alpha)=\int\alpha_x(v)\,d\mu$. Let
+$\alpha$ be a smooth $1$-form with dual vector field $V$. The operator $\frac hi(V\cdot\nabla+\frac12\operatorname{div}V)$
+is a self-adjoint quantisation of the symbol $\alpha_x(\xi)$. This symbol is not bounded, but $u_j$ concentrates
+on $|\xi|=1$, so a cut-off there changes the pairing by $o(1)$. An integration by parts gives
+\[
+\Big\langle\tfrac hi\big(V\cdot\nabla+\tfrac12\operatorname{div}V\big)u,u\Big\rangle
+=h\int V\cdot\operatorname{Im}(\bar u\nabla u)\,dx .
+\]
+Hence the current of $\mu$ is $J$. Two such limits have the same density and current, so their difference vanishes by
+\cref{thm:main}.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\foreach \dx/\a/\b/\name in {0/0.3/1.1/{$u=e^{ix/h}$},5/1.1/0.3/{$u=e^{-ix/h}$}} {
+  \begin{scope}[xshift=\dx cm]
+    \fill[black!10] (0,0) rectangle (3,3);
+    \draw (0,0) rectangle (3,3);
+    \foreach \y in {0.5,1.5,2.5} {
+      \foreach \x in {0,1.5} {
+        \draw[-{Latex},thick,blue!60!black] (\x+\a,\y) -- (\x+\b,\y);
+      }
+    }
+    \node[below] at (1.5,0) {\name};
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Two waves on the flat torus with the same density, $|u|^2=1$, and opposite currents,
+$h\operatorname{Im}(\bar u\nabla u)=(\pm1,0)$. The density does not tell them apart. The torus is not ergodic, so
+\cref{cor:cur} does not apply to it; the picture shows only why the current is needed.}
+\label{fig:current}
+\end{figure}
+
+Each current $\operatorname{Im}(\bar u_j\nabla u_j)$ is divergence free, so $J$ is too. The corollary does not say which
+pairs $(\sigma,J)$ occur. Densities and currents of chaotic
+waves can be measured: Barth and St\"ockmann did so in microwave billiards \cite{BarthStockmann}. A billiard has a
+boundary, which the results here do not cover.
+
+
+\begin{corollary}[dual form]\label{cor:dual}
+Under the assumption of \cref{thm:main}, every continuous function $a$ on $SM$ is a uniform limit of functions
+$f(x)+\alpha_x(v)+Xu$, with $f$ a smooth
+function, $\alpha$ a smooth $1$-form on $M$ and $u$ a smooth function on $SM$. If $a\circ R=a$, the form $\alpha$
+can be left out.
+\end{corollary}
+\begin{proof}
+A finite signed measure which annihilates all such functions is invariant and has no density and no current, so it is
+zero by \cref{thm:main}; apply the Hahn--Banach theorem. If $a\circ R=a$, average an approximation with its
+composition with $R$. Since $(Xu)\circ R=-X(u\circ R)$, the result is $f+X\big((u-u\circ R)/2\big)$.
+\end{proof}
+
+So averages of a function even in $v$ along closed geodesics are approximated, uniformly in the geodesic, by averages of
+a function of the position alone (\cref{fig:dual}). No bound on $f$, $\alpha$ or $u$ is claimed, and in general the sums $f+\alpha(v)+Xu$ which approximate $a$
+cannot stay bounded in any H\"older norm. Here is an example. Let $M$ have curvature $-1$, let $q\ne0$ be a holomorphic
+quadratic differential and $a=\operatorname{Re}q(v,v)$. In $L^2(SM)$ the function $a$ lies in the sum of the discrete
+series of lowest weight two and its conjugate. That subspace is invariant under the flow and contains only fibre degrees
+$|m|\ge2$, while $f(x)$ and $\alpha_x(v)$ have degrees $0$ and $\pm1$. Hence $\int(a\circ g_t)(f+\alpha)\,dL=0$ for all
+$t$. For a function $w$ of mean zero which is H\"older of some exponent $\beta>0$ put
+$\varsigma^2(w)=\lim_{T\to\infty}T^{-1}\int\big(\int_0^Tw\circ g_t\,dt\big)^2dL$. By exponential mixing \cite{Liverani},
+$\varsigma(w)\le C_\beta\|w\|_{C^\beta}$, and $\varsigma(Xu)=0$. By the orthogonality,
+$\varsigma^2(a-f-\alpha)=\varsigma^2(a)+\varsigma^2(f+\alpha)\ge\varsigma^2(a)$, and $\varsigma(a)>0$ because $a$ is not
+a coboundary \cite{GK}. Suppose now that $f_n+\alpha_n+Xu_n\to a$ uniformly, with $f_n$ of mean zero after a constant
+tending to zero is removed, and that these sums are bounded in $C^\beta$. By interpolation they converge in $C^{\beta'}$
+for $\beta'<\beta$, so $\varsigma(a-f_n-\alpha_n)=\varsigma(a-f_n-\alpha_n-Xu_n)\to0$, which is impossible.
+
+On the round sphere, where \cref{rem:sphere} applies, the even case is the surjectivity of the Funk transform.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4.4cm,xmin=0,xmax=6.28318,samples=200,xlabel={direction $\theta$ over one point},ytick=\empty,legend style={draw=none,font=\footnotesize,at={(1.02,1)},anchor=north west}]
+\addplot[thick,black,domain=0:6.28318]{1+0.5*cos(deg(x))+0.7*cos(deg(2*x))}; \addlegendentry{$a$}
+\addplot[thick,blue!60!black,domain=0:6.28318]{1+0.5*cos(deg(x))}; \addlegendentry{$f+\alpha(v)$}
+\addplot[thick,red!70!black,dashed,domain=0:6.28318]{0.7*cos(deg(2*x))}; \addlegendentry{rest}
+\end{axis}
+\end{tikzpicture}
+\caption{Over one point, $f+\alpha(v)$ can only produce the two lowest harmonics. \Cref{cor:dual} says that the rest is,
+up to a small uniform error, a derivative $Xu$ along the flow once $f$ and $\alpha$ are chosen suitably.}
+\label{fig:dual}
+\end{figure}
+
+\subsection{Rates on hyperbolic surfaces}\label{sec:rate}
+In this subsection $M=\Gamma\backslash\mathbb H$ is a closed hyperbolic surface, of curvature $-1$, the norms
+$\|\cdot\|_{C^N}$ are those of functions and $1$-forms on $M$ or of functions on $SM$, and $\mu$, $\nu$ are
+invariant probability measures.\phantomsection\label{nt:rate}
+
+\begin{theorem}\label{thm:rate}
+Let $j\ge1$. There are $N$, $C$ and $t_0>0$, depending only on $M$ and $j$, such that for all $t\in(0,t_0)$, all
+invariant probability measures $\mu$, $\nu$ and all $\varphi\in C^\infty(SM)$ the following holds. Suppose that for all smooth functions
+$f$ on $M$
+\[
+\Big|\int f\circ\pi\,d(\mu-\nu)\Big|\le t\|f\|_{C^j}.
+\]
+\begin{enumerate}
+\item[(a)] If also $|J_\mu(\alpha)-J_\nu(\alpha)|\le t\|\alpha\|_{C^j}$ for all smooth $1$-forms $\alpha$, then
+\[
+\Big|\int\varphi\,d\mu-\int\varphi\,d\nu\Big|\le\frac{C\|\varphi\|_{C^N}}{\sqrt{\log(1/t)}}.
+\]
+\item[(b)] With no assumption on the currents, the same bound holds for the symmetrised measures
+$(\mu+R_*\mu)/2$ and $(\nu+R_*\nu)/2$, and if $\nu=L$ then
+\[
+\Big|\int\varphi\,d\mu-\int\varphi\,dL\Big|\le\frac{C\|\varphi\|_{C^N}}{\sqrt{\log\log(1/t)}}.
+\]
+\end{enumerate}
+\end{theorem}
+
+By \cref{prop:log} no bound in (a) is better than $c/\log(1/t)$. We do not know whether the exponent is $1/2$ or
+$1$. Part (b) with $\nu=L$ is a rate in \cref{cor:han}. At $t=0$ the proof of (a) below is a second proof of
+\cref{thm:main} on these surfaces, which uses neither ergodicity nor Smirnov's theorem.
+
+\subsubsection*{The representations}
+We use the decomposition of $L^2(SM,L)$ into irreducible representations of $\mathrm{PSL}(2,\mathbb R)$
+\cite{FlaminioForni}. In each non-trivial one there are unit vectors $e_k$ of degree $k$ and numbers $a_k\ge0$
+with\phantomsection\label{nt:reps}
+\[
+\eta_+e_k=a_ke_{k+1},\qquad\eta_-e_{k+1}=-a_ke_k,\qquad a_k^2-a_{k-1}^2=\frac k2 .
+\]
+In a spherical representation, with Laplace eigenvalue $\Lambda>0$, $k$ runs over $\Z$ and
+$a_k^2=(\Lambda+k(k+1))/4$. In a holomorphic discrete series representation of lowest weight $m\ge1$, $k\ge m$ and
+$a_{m-1}=0$; the antiholomorphic ones are their complex conjugates. The number of the latter two of weight $m$ is
+$O(m)$, and the number of spherical ones with $\Lambda\le x$ is $O(x)$. The $e_k$ are eigenfunctions of
+$-(X^2+X_\perp^2+\partial_\theta^2)$, with eigenvalue $\Lambda+2k^2$ in the spherical case and at most $2k^2$ in
+the discrete one.
+
+\subsubsection*{The part which is linear in the data}
+Put $\rho=\mu-\nu$ and split $\rho=\rho_1+\rho_2$, where $\rho_2$ is the part in the discrete series with $m\ge2$,
+both orientations, and $\rho_1$ is the rest.\phantomsection\label{nt:split} Each is invariant, and $\rho_2$ has no
+part of degree $-1$, $0$ or $1$. For a distribution $u$ on $SM$ let $[u]_k$ be its part of degree
+$k$.\phantomsection\label{nt:deg} Constants $C$, $c$, $A$, $B$ depend on $M$ only and may change from line to
+line. Then $|\rho_1(\varphi)|\le Ct\|\varphi\|_{C^N}$. Indeed, invariance, $\rho(Xe_k)=0$, reads
+$a_k\rho(e_{k+1})=a_{k-1}\rho(e_{k-1})$. In a spherical representation this gives
+$|\rho(e_k)|\le\max(|\rho(e_0)|,|\rho(e_1)|)$ for all $k$, with $\rho(e_{-1})=\rho(e_1)$. Here $\rho(e_0)$ is the
+difference of the densities tested on an eigenfunction and $\rho(e_1)=(J_\mu-J_\nu)(\partial e_0)/a_0$, where
+$\partial e_0$ is the $(1,0)$ part of $de_0$ and $a_0=\sqrt\Lambda/2$; so both are at most $Ct(1+\Lambda)^B$. For
+$m=1$ the number $\rho(e_1)$ is the difference of the currents on a holomorphic $1$-form,
+$|\rho(e_{1+2i})|\le|\rho(e_1)|$ and $\rho(e_{2+2i})=0$. The trivial representation gives nothing, as
+$\rho(1)=0$. Now expand $\varphi$, use $|\langle\varphi,e_k\rangle|\le C\|\varphi\|_{C^{2l}}(1+\Lambda+k^2)^{-l}$
+with $l$ large, and sum.
+
+\subsubsection*{A holomorphic function with integrable real part}
+For $|z|<1$ put $\Xi(x,z)=2\sum_{k\ge2}z^k[\rho_2]_k(x)$.\phantomsection\label{nt:xi} The coefficient of $\rho$ on
+$e_k$ is at most $2\sup|e_k|$, so $\|[\rho_2]_k\|_{C^1}\le Ck^A$, the function $\Xi$ is smooth on $SM$ and
+holomorphic in $z$, and $\Xi(x,0)=0$. Let $0<r<1$, $Y_r=[\rho_1]_0+2\sum_{k\ge1}r^k[\rho_1]_k$, and let $P_r$ be
+Poisson averaging in the fibres. Since $\rho$ is real, $\operatorname{Re}\Xi(\cdot,r)=P_r\rho-\operatorname{Re}Y_r$.
+Let $S_\eps$ be right convolution by a positive bump of size $\eps$ which is invariant under conjugation by
+rotations. Then $\|S_\eps P_r\rho\|_{L^1}\le2$, $|S_\eps Y_r|\le Ct\eps^{-B}/(1-r)$ and
+$|\Xi(\cdot,r)-S_\eps\Xi(\cdot,r)|\le C\eps(1-r)^{-A-1}$. With $\eps=c(1-r)^{A+1}$ and $\beta=(A+1)B+1$ we get
+\[
+\int_{SM}|\operatorname{Re}\Xi(x,r)|\,dL\le C\qquad\text{for }r\le r_*=1-\frac1{n_*},
+\]
+where $n_*$ is the integer part of $ct^{-1/\beta}$.\phantomsection\label{nt:nstar}
+
+\subsubsection*{Functions of two points}
+Write $x=(o,\theta)$ with $o\in\mathbb H$ and $\theta$ the direction, and put $G(o,z)=\Xi(o,0,z)$, so that
+$\Xi(o,\theta,r)=G(o,re^{i\theta})$. Since $\rho_2$ is invariant, $(z\eta_++z^{-1}\eta_-)\Xi=0$, which reads
+\begin{equation}\label{eq:twist}
+\operatorname{Im}o\,\big(z^2\partial_oG+\partial_{\bar o}G\big)-\tfrac i2z(1+z^2)\partial_zG=0 .
+\end{equation}
+For $y,y'\in\mathbb H$ let $o$ be their midpoint and $z=i(y-o)/(y-\bar o)$, and set $K(y,y')=G(o,z)$.
+\phantomsection\label{nt:K}
+
+\begin{lemma}\label{lem:two}
+$K$ is holomorphic on $\mathbb H\times\mathbb H$ and $K(\gamma y,\gamma y')=K(y,y')$ for $\gamma\in\Gamma$.
+\end{lemma}
+\begin{proof}
+Let $F(o,y)=G(o,z)=K(y,y')$, where $y'$ is the half turn of $y$ about $o$. It is holomorphic in $y$ at fixed $o$,
+and \eqref{eq:twist} says that $\mathsf Z F=0$ at fixed $y$, where $\mathsf Z=z^2\partial_o+\partial_{\bar o}$. The
+function $\xi=1/(y-o)+1/(y-\bar o)$ satisfies $\mathsf Z\xi=0$, and $y'=y-2/\xi$, so $\mathsf Zy'=0$. Hence
+$\mathsf Z\bar y'=(1-|z|^4)\,\overline{\partial_oy'}$, and
+\[
+0=\mathsf ZF=(1-|z|^4)\,\overline{\partial_oy'}\;\partial_{\bar y'}K .
+\]
+Here $|z|<1$ and $\partial_oy'\ne0$, because $o\mapsto y'$ is a change of coordinates and $\mathsf Zy'=0$. So $K$
+is holomorphic in $y'$. Equation \eqref{eq:twist} does not change under $z\mapsto-z$, which exchanges $y$ and
+$y'$, so $K$ is holomorphic in $y$ as well. The invariance is that of $\Xi$.
+\end{proof}
+
+This is the quotient of a product of two discs by the diagonal action of $\Gamma$, whose holomorphic functions are
+studied by Adachi \cite{Adachi}. Its Hardy space contains only constants, a classical fact going back to Hopf (see
+\cite[Corollary~2]{Adachi} for a proof). Here only an $L^1$ bound on
+the real part is at hand, and a rate is wanted.
+
+A pair at distance $\ell$ is described by its midpoint, the direction to $y$ and $\ell$, and then
+$K=\Xi(x,\tanh(\ell/4))$; Haar measure $dx$ is also $dy\,d\theta$ and $dy'\,d\theta$, where $\theta$ is the
+direction at one point towards the other. For fixed $y$ let $\kappa_y(w)=K(y,y')$ with
+$w=(y'-y)/(y'-\bar y)$. It is holomorphic in the unit disc, $\kappa_y(0)=0$, and for $s=2r/(1+r^2)$
+\begin{equation}\label{eq:levels}
+\int_{SM}\chi\big(\Xi(x,r)\big)\,dL=\int_M\int_0^{2\pi}\chi\big(\kappa_y(se^{i\theta})\big)\,\frac{d\theta}{2\pi}\,dy
+\qquad(\chi\ge0).
+\end{equation}
+
+\subsubsection*{Proof of (a)}
+Put $Q(y,y')=\operatorname{Im}y'\,|\partial_{y'}K(y,y')|=(1-|w|^2)|\kappa_y'(w)|/2$. It is invariant under $\Gamma$,
+and for fixed $y'$ it is a constant times the modulus of a function holomorphic in $y$. So $\sqrt Q$ is subharmonic
+in $y$, and therefore
+\[
+I(\ell)=\int_{d(y,y')=\ell}\sqrt{Q}
+\]
+(the integral over $M$ of the mean over a circle of radius $\ell$, in either order of the two points) does not
+decrease as $\ell$ grows.
+
+Let $s_*=2r_*/(1+r_*^2)$, $s_1=s_*/(2-s_*)$ and $\tanh(\ell_1/2)=s_1$, so that $\ell_1\ge2\log n_*-C$. By
+\eqref{eq:levels} and the last step, $\int_M\|\operatorname{Re}\kappa_y(s_*\,\cdot)\|_{L^1}dy\le C$. By
+Kolmogorov's theorem \cite[Theorem~4.2]{Duren} $\|\kappa_y(s_*\,\cdot)\|_{H^{1/2}}\le
+C\|\operatorname{Re}\kappa_y(s_*\,\cdot)\|_{L^1}$. The Littlewood--Paley function
+$g(h)(\theta)^2=\int_0^1(1-u)|h'(ue^{i\theta})|^2du$ satisfies $\|g(h)\|_{L^{1/2}}\le C\|h\|_{H^{1/2}}$
+\cite[Chapter~XIV]{Zygmund}, \cite{FeffermanStein}. Apply this to $h=\kappa_y(s_*\,\cdot)$. For $\sigma\le s_1$ one
+has $1-\sigma/s_*\ge(1-\sigma)/2$, and with $\sigma=\tanh(\ell/2)$ the integrand $(1-\sigma)|\kappa_y'|^2d\sigma$
+equals $2Q^2d\ell/(1+\sigma)\ge Q^2d\ell$. Hence $\int_0^{\ell_1}Q^2\,d\ell\le4g^2$ along every ray. By Jensen's
+inequality $\big(\int_0^{\ell_1}Q^2d\ell\big)^{1/4}\ge\ell_1^{-3/4}\int_0^{\ell_1}\sqrt Q\,d\ell$. Integrating over
+$y$ and $\theta$,
+\[
+\ell_1^{-3/4}\int_0^{\ell_1}I(\ell)\,d\ell\le C,\qquad\text{so}\qquad I(\ell)\le C\ell_1^{-1/4}
+\quad\text{for }\ell\le\ell_1/2,
+\]
+since $I$ does not decrease.
+
+Back to the fibre modes. As $\kappa_y(0)=0$, $|\kappa_y(se^{i\theta})|\le s\sup_{u\le s}|\kappa_y'(ue^{i\theta})|$,
+and the radial maximal theorem \cite[Theorem~1.9]{Duren} and \eqref{eq:levels} give
+$\int_{SM}\sqrt{|\Xi(x,r)|}\,dL\le C(1-s)^{-1/2}I(\ell)$, where $\tanh(\ell/2)=s$. For $r=1-1/n$ with
+$n\le n_0=c\sqrt{n_*}$ we have $\ell\le\ell_1/2$, so the right side is at most $Cn\ell_1^{-1/4}$. The Taylor
+coefficients of $h\in H^{1/2}$ satisfy $|h_k|\le Ck\|h\|_{H^{1/2}}$ \cite[Theorem~6.4]{Duren}. With
+$h=\Xi(x,(1-1/k)\,\cdot)$ and an integration over $x$ this gives $\int\sqrt{|[\rho_2]_k|}\,dL\le
+Ck^{3/2}\ell_1^{-1/4}$ for $2\le k\le n_0$. Now $[\rho_2]_k$ lies in the span of the vectors of degree $k$ of the
+discrete series, where $\sup|u|\le Ck^2\|u\|_2$ by Sobolev's inequality, and therefore
+$\sup|u|\le Ck^8\big(\int\sqrt{|u|}\big)^2$. So, with $\delta=\ell_1^{-1/2}$,\phantomsection\label{nt:delta}
+\[
+\sup|[\rho_2]_k|\le Ck^{11}\delta\qquad(2\le k\le n_0).
+\]
+
+Finally $\rho_2(\varphi)=\sum_{|n|\ge2}\int[\rho_2]_n[\varphi]_{-n}\,dL$ and
+$\sup|[\varphi]_{-n}|\le C|n|^{-13}\|\varphi\|_{C^{13}}$. The terms with $|n|\le n_0$ add up to at most
+$C\delta\|\varphi\|_{C^{13}}$. For $|n|>n_0$ write $[\rho_2]_n=[\rho]_n-[\rho_1]_n$. The terms with $\rho$ add up to
+at most $Cn_0^{-12}\|\varphi\|_{C^{13}}$, a power of $t$, and those with $\rho_1$ to at most $Ct\|\varphi\|_{C^N}$,
+with a larger $N$. With the bound for $\rho_1(\varphi)$ this gives $|\rho(\varphi)|\le C(t+\delta)\|\varphi\|_{C^N}$,
+and $\delta\le C/\sqrt{\log(1/t)}$. \qed
+
+\subsubsection*{Proof of (b)}
+The symmetrised measures have the densities of $\mu$ and $\nu$ and no current, so the first statement is (a). Let
+$\nu=L$ and $\bar\mu=(\mu+R_*\mu)/2$.\phantomsection\label{nt:bar} Then
+$|\int\psi\,d\bar\mu-\int\psi\,dL|\le C\delta_t\|\psi\|_{C^N}$ with $\delta_t=1/\sqrt{\log(1/t)}$, and $\mu\le2\bar\mu$.
+Let $\varphi$ be real with $\int\varphi\,dL=0$ and $\varphi_T=\frac1T\int_0^T\varphi\circ g_s\,ds$. By invariance
+and the Cauchy--Schwarz inequality
+\[
+\Big(\int\varphi\,d\mu\Big)^2=\Big(\int\varphi_T\,d\mu\Big)^2\le\int\varphi_T^2\,d\mu\le2\int\varphi_T^2\,d\bar\mu
+\le2\int\varphi_T^2\,dL+2C\delta_t\|\varphi_T^2\|_{C^N}.
+\]
+Correlations decay exponentially \cite{Ratner}, so $\int\varphi_T^2\,dL\le C\|\varphi\|_{C^N}^2/T$, and the flow
+stretches the frame $X$, $X_\perp$, $\partial_\theta$ by at most $e^s$ in time $s$, so
+$\|\varphi_T^2\|_{C^N}\le Ce^{NT}\|\varphi\|_{C^N}^2$. Take $T=\log(1/\delta_t)/(2N)$. A general $\varphi$ follows
+by taking away its mean and treating real and imaginary parts. \qed
+
+\subsection{Magnetic flows}\label{sec:magnetic}
+\label{sec:mag}\phantomsection\label{nt:mag}%
+
+Let $b$ be a smooth function on $M$ and $V=\partial_\theta$ the generator of the rotations of the fibres. The flow of
+$X+bV$ describes a charged particle in the magnetic field $b$; it preserves $L$, because $b$ does not depend on $\theta$.
+
+\begin{theorem}\label{thm:mag}
+Suppose the flow of $X+bV$ is ergodic for $L$. A finite signed measure on $SM$ which is invariant under this flow and has
+no density and no current is zero.
+\end{theorem}
+\begin{proof}
+The four steps go through. Invariance now adds $im\int b\,\varphi\,d\mu_m$ to the identity of \cref{sec:smooth}, so
+\eqref{eq:rec} becomes
+\[
+e^{-m\lambda}\,\pib\big(e^{m\lambda}\sigma_{m+1}\big)=-e^{m\lambda}\,\dbar\big(e^{-m\lambda}\sigma_{m-1}\big)
++im\,b\,e^{\lambda}\sigma_m .
+\]
+The induction now needs both earlier modes. For $m=1$ the right side vanishes, because $\sigma_0=\sigma_1=0$; so
+$\sigma_2$ is smooth. For $m=2$ the right side is $2ib\,e^{\lambda}\sigma_2$, which is smooth; so $\sigma_3$ is. In
+general $\sigma_{m-1}$ and $\sigma_m$ are smooth and so is $\sigma_{m+1}$; negative degrees are the same with $\dbar$.
+For \cref{lem:comm}, $b$ does not depend on
+the direction and $H$ commutes with $V$, so $[H,X+bV]=[H,X]$, and $H\nu$ is invariant under the magnetic flow.
+\Cref{sec:point} uses only that the flow is smooth and preserves $L$, and \cref{sec:hardy} is unchanged.
+\end{proof}
+
+The reversal $R$ carries the flow of $X+bV$ to that of $X-bV$ run backwards, so the symmetrising argument of
+\cref{cor:rev} does not apply when $b\ne0$.
+
+\subsection{Surfaces which are not compact}\label{sec:nc}
+Compactness was used only through facts which can be checked on one compact set at a time.
+
+\begin{theorem}\label{thm:nc}
+Let $M$ be a complete oriented surface, of finite or infinite area, whose geodesic flow is ergodic for the Liouville
+measure $L$: every invariant set is null or has null complement. A finite signed invariant measure $\nu$ on $SM$ with
+zero density and zero current is zero.
+\end{theorem}
+\begin{proof}
+The flow is defined for all times because $M$ is complete. \Cref{sec:smooth} works in charts, so each mode is smooth and
+$\pi_*|\nu|$ is absolutely continuous. In \cref{lem:comm} one tests against compactly supported smooth functions. The
+operator $H$ acts on each fibre separately, so it preserves them, and $(H\nu)(Xu)=0$ follows as before. Hence $H\nu$ is a
+flow invariant distribution on $SM$.
+
+In \cref{sec:point} fix a compact set $B\subset M$ (\cref{fig:compact}) and argue on $SB$, the unit bundle over $B$, which rotations preserve.
+For a fixed time $T$ and small $\eps$ the kernel of $S'$ at a point $z\in SB$ lives near $z$. So $S_\eps$ and $S'$ are
+defined there, $S'w\to w$ in $L^1(SB)$ for $w\in L^1(SM)$, and \eqref{eq:comm}, \eqref{eq:move} and \cref{lem:dr} hold on
+$SB$ with constants which depend also on $B$. The weak type bounds \eqref{eq:weak} are proved fibre by fibre and hold on
+all of $SM$. The compact set $E$ in the proof of \cref{lem:dr} exists because a finite measure on $SM$ is inner
+regular. Hence $Q_r\nu$ converges in measure on every $SB$ to a function $h$, and $S'H\nu\to h$ there for every $T$.
+Since $g_T(SB)$ lies in $SB_1$, where $B_1$ is the closed $T$-neighbourhood of $B$, compact because $M$ is complete, the identity $S_\eps H\nu=U_T(S'H\nu)$ on $SB$ gives
+$h=h\circ g_T$ almost everywhere (the convergence $S'H\nu\to h$ being used on $SB_1$, as $B$ was arbitrary). By ergodicity $h$ is a constant $c$.
+
+\Cref{sec:hardy} takes place on one fibre at a time, after a subsequence of radii has been chosen by a diagonal argument
+over an exhaustion of $M$. It gives $c=0$ and $\tau_x=0$ for almost every $x$.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[thick] (-4.2,0) .. controls (-4.2,2.1) and (-1.6,2.0) .. (0,1.2) .. controls (1.8,0.35) and (3.5,0.18) .. (5.2,0.09);
+\draw[thick] (-4.2,0) .. controls (-4.2,-2.1) and (-1.6,-2.0) .. (0,-1.2) .. controls (1.8,-0.35) and (3.5,-0.18) .. (5.2,-0.09);
+\draw[dashed,thick] (-1.7,0) ellipse (1.9 and 1.35);
+\fill[black!15] (-1.9,0) ellipse (1.0 and 0.75);
+\draw (-1.9,0) ellipse (1.0 and 0.75);
+\node at (-2.3,0) {$B$};
+\node at (-1.7,1.05) {$B_1$};
+\draw[-{Latex},thick,blue!60!black] (-1.4,-0.2) .. controls (-0.8,-0.5) and (-0.3,-0.4) .. (0.05,-0.15);
+\node[below] at (-0.45,-0.45) {length $T$};
+\node[above] at (3.6,0.45) {cusp};
+\end{tikzpicture}
+\caption{A surface with a cusp. A geodesic of length $T$ which starts over the compact set $B$ ends over its closed
+$T$-neighbourhood $B_1$, which is compact. Each estimate that used compactness
+is made over such a set.}
+\label{fig:compact}
+\end{figure}
+
+If the area is finite, normalise $L$ to a probability measure. The proofs of \cref{cor:rev,cor:han} then apply word for
+word. So \cref{cor:han} holds for every complete oriented surface of finite area with ergodic geodesic flow, which is the setting of Han's theorem \cite[Theorem~1.1]{Han}. For \cref{cor:stab,cor:eig} one would have to assume
+in addition that no mass runs into the ends of $M$. In infinite area there are still examples: the geodesic flow of a
+$\mathbb Z$ or $\mathbb Z^2$ cover of a closed hyperbolic surface is ergodic \cite{Rees}, while for $\mathbb Z^d$ covers with $d\ge3$ it is not.
+On the ergodic covers \cref{thm:nc} says that an invariant probability measure on $SM$, the one carried by a closed
+geodesic for instance, is known from its density, which is a probability measure on $M$, and its current.
+
+\section{What each assumption does}\label{sec:assume}
+
+\emph{Ergodicity.} On the flat torus take area times the four directions $0,\pi/2,\pi,3\pi/2$ with signs $+,-,+,-$
+(\cref{fig:torus}). It is invariant, has no density and no current, and is not zero. Every step of the proof except the
+use of ergodicity holds: the conjugate function exists and is invariant, but it depends on the direction
+(\cref{fig:torush}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (0,0) rectangle (4,4);
+\foreach \y in {0.8,2.0,3.2}{\draw[thick,blue!60!black,<->,>={Latex}] (0.3,\y) -- (3.7,\y);}
+\foreach \x in {1.3,2.7}{\draw[thick,red!70!black,dashed,<->,>={Latex}] (\x,0.3) -- (\x,3.7);}
+\node[right] at (4.3,2.8) {solid: directions $0,\pi$, weight $+$};
+\node[right] at (4.3,2.0) {dashed: directions $\pm\pi/2$, weight $-$};
+\node[right] at (4.3,1.2) {opposite sides identified};
+\end{tikzpicture}
+\caption{Each point of the torus carries weight $+1$ in two opposite horizontal directions and $-1$ in two vertical
+ones.}
+\label{fig:torus}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=4.4cm,xmin=0,xmax=6.28318,ymin=-12,ymax=12,samples=200,restrict y to domain=-30:30,unbounded coords=jump,xlabel={$\theta$},title={conjugate function of $\delta_0-\delta_{\pi/2}+\delta_\pi-\delta_{3\pi/2}$}]
+\foreach \a/\b in {0.08/1.49,1.65/3.06,3.22/4.63,4.79/6.20}{
+\addplot[thick,blue!60!black,domain=\a:\b]{cot(deg(x/2))+cot(deg((x-3.14159265)/2))-cot(deg((x-1.5707963)/2))-cot(deg((x-4.7123890)/2))};}
+\end{axis}
+\end{tikzpicture}
+\caption{For the torus example the conjugate function is $4/\sin 2\theta$: invariant under the flow, since the
+flow keeps the direction, and not constant. On an ergodic surface this cannot happen.}
+\label{fig:torush}
+\end{figure}
+
+\phantomsection\label{nt:clair}%
+Flatness plays no part in this. Give the torus the metric $ds^2+r(s)^2\,dy^2$, where $r>0$ is smooth and periodic and
+$y$ is periodic, and let $a=\min r$. Write $\psi$ for the angle between $v$ and $\partial_s$. The Clairaut integral
+$I=r(s)\sin\psi$ is constant along geodesics.
+
+\Cref{fig:levels} shows the level sets of $I$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5.6cm,xmin=-3.14159,xmax=3.14159,ymin=-180,ymax=180,samples=121,xlabel={$s$},ylabel={$\psi$ (degrees)},ytick={-180,-90,0,90,180}]
+\foreach \c in {0.5,-0.5}{
+\addplot[thick,blue!60!black,domain=-3.14:3.14]{asin(\c/(2+cos(deg(x))))};}
+\addplot[thick,blue!60!black,domain=-3.14:3.14]{180-asin(0.5/(2+cos(deg(x))))};
+\addplot[thick,blue!60!black,domain=-3.14:3.14]{-180+asin(0.5/(2+cos(deg(x))))};
+\addplot[thick,black,dashed,domain=-3.1:3.1]{asin(1/(2+cos(deg(x))))};
+\addplot[thick,black,dashed,domain=-3.1:3.1]{180-asin(1/(2+cos(deg(x))))};
+\addplot[thick,black,dashed,domain=-3.1:3.1]{-asin(1/(2+cos(deg(x))))};
+\addplot[thick,black,dashed,domain=-3.1:3.1]{-180+asin(1/(2+cos(deg(x))))};
+\addplot[thick,red!70!black,domain=-1.772:1.772]{asin(1.8/(2+cos(deg(x))))};
+\addplot[thick,red!70!black,domain=-1.772:1.772]{180-asin(1.8/(2+cos(deg(x))))};
+\addplot[thick,red!70!black,domain=-1.772:1.772]{-asin(1.8/(2+cos(deg(x))))};
+\addplot[thick,red!70!black,domain=-1.772:1.772]{-180+asin(1.8/(2+cos(deg(x))))};
+\addplot[thick,red!70!black,domain=-1.047:1.047]{asin(2.5/(2+cos(deg(x))))};
+\addplot[thick,red!70!black,domain=-1.047:1.047]{180-asin(2.5/(2+cos(deg(x))))};
+\addplot[thick,red!70!black,domain=-1.047:1.047]{-asin(2.5/(2+cos(deg(x))))};
+\addplot[thick,red!70!black,domain=-1.047:1.047]{-180+asin(2.5/(2+cos(deg(x))))};
+\end{axis}
+\end{tikzpicture}
+\caption{The profile $r(s)=2+\cos s$, for which $a=1$. Curves $r(s)\sin\psi=I$: for $|I|<1$ they run right round the
+torus, for $|I|>1$ they stay where $r\ge|I|$, and $|I|=1$ (dashed) separates the two. A measure $\Phi(I)\,L$ is constant
+along them.}
+\label{fig:levels}
+\end{figure}
+
+\begin{proposition}\label{prop:tor}
+On every torus of revolution, with metric $ds^2+r(s)^2\,dy^2$ as above, there is a smooth function $\Phi$ such that the signed measure $\Phi(I)\,L$ is not zero, is
+invariant, and has zero density on $M$ and zero current.
+\end{proposition}
+\begin{proof}
+For an even smooth function $\Phi$ on $\mathbb R$ put $\Gamma(\rho)=\frac1{2\pi}\int_0^{2\pi}\Phi(\rho\sin\psi)\,d\psi$.
+This is Abel's integral equation, and every even smooth $\Gamma$ comes from exactly one $\Phi$. Recovering a
+distribution in phase space from a density in this way is classical in stellar dynamics, where it goes back to
+Eddington \cite{Eddington}; see \cite[Chapter~4]{BinneyTremaine}. Here
+\[
+\Phi(I)=\frac{d}{dI}\int_0^I\frac{\rho\,\Gamma(\rho)}{\sqrt{I^2-\rho^2}}\,d\rho ,\qquad I>0 .
+\]
+The integral equals $I\int_0^{\pi/2}\Gamma(I\sin t)\sin t\,dt$, so $\Phi$ is smooth and even. Choose $\Gamma$ smooth,
+even, not zero and supported in $(-a,a)$. The measure $\Phi(I)\,L$ is invariant because $I$ is. At a point with
+coordinate $s$ its density is a multiple of $\Gamma(r(s))$, which is zero because $r(s)\ge a$. The component of its
+current along $\partial_s$ is a multiple of $\int_0^{2\pi}\Phi(r\sin\psi)\cos\psi\,d\psi$, the integral of an exact
+derivative. The component along $\partial_y$ is a multiple of $\int_0^{2\pi}\Phi(r\sin\psi)\sin\psi\,d\psi$, which is
+zero because $\Phi$ is even. Finally $\Phi\neq0$ on $(-a,a)$, since its averages $\Gamma$ are not zero there.
+\end{proof}
+
+So for small $\epsilon>0$ the measures $(1\pm\epsilon\,\Phi(I))\,L$, normalised, are two different invariant probability
+measures with smooth densities on $SM$, both with uniform density on $M$ and no current. A sphere of revolution has
+$r=0$ at its poles, so $a=0$ and there is no room for $\Gamma$, in agreement with \cref{rem:sphere}. An explicit
+example, continuous but not smooth, is $\Gamma(\rho)=\max(a^2-\rho^2,0)$, for which $\Phi(I)=a^2-2I^2$ when
+$|I|\le a$ and $\Phi(I)=-\big(|I|-\sqrt{I^2-a^2}\big)^2$ beyond (\cref{fig:abel}). Over a single point the cancellation
+looks as in \cref{fig:invisible}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=5cm,xmin=0,xmax=3,ymin=-1.2,ymax=1.2,samples=150,xlabel={$I$ or $\rho$},legend style={draw=none,font=\footnotesize,at={(1.02,1)},anchor=north west}]
+\addplot[thick,blue!60!black,domain=0:1]{1-2*x^2}; \addlegendentry{$\Phi(I)$}
+\addplot[thick,blue!60!black,domain=1:3,forget plot]{-(x-sqrt(x^2-1))^2};
+\addplot[thick,red!70!black,dashed,domain=0:1]{1-x^2}; \addlegendentry{$\Gamma(\rho)$}
+\addplot[thick,red!70!black,dashed,domain=1:3,forget plot]{0};
+\end{axis}
+\end{tikzpicture}
+\caption{The example with $a=1$. The function $\Phi$ of the Clairaut integral is not zero, but its average $\Gamma(\rho)$
+over a fibre vanishes wherever $\rho\ge1$. On a torus of revolution with $r\ge1$ the density never sees it.}
+\label{fig:abel}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5cm,xmin=0,xmax=360,ymin=-1.1,ymax=1.1,samples=361,xlabel={$\psi$ (degrees)},xtick={0,90,180,270,360},legend style={draw=none,font=\footnotesize,at={(1.02,1)},anchor=north west}]
+\addplot[thick,black,domain=0:360]{cos(2*x)}; \addlegendentry{$\rho=1$}
+\addplot[thick,blue!60!black,domain=0:360]{ifthenelse(abs(2*sin(x))<=1,1-8*sin(x)^2,-(abs(2*sin(x))-sqrt(max(4*sin(x)^2-1,0)))^2)};
+\addlegendentry{$\rho=2$}
+\addplot[thick,red!70!black,dashed,domain=0:360]{ifthenelse(abs(4*sin(x))<=1,1-32*sin(x)^2,-(abs(4*sin(x))-sqrt(max(16*sin(x)^2-1,0)))^2)};
+\addlegendentry{$\rho=4$}
+\end{axis}
+\end{tikzpicture}
+\caption{The example with $a=1$ over three points, where the profile is $\rho=1,2,4$: the function
+$\psi\mapsto\Phi(\rho\sin\psi)$. For $\rho=1$ it is $\cos2\psi$. Each curve has mean zero and no first Fourier mode, so
+the density and the current at the point vanish although the measure does not.}
+\label{fig:invisible}
+\end{figure}
+
+\phantomsection\label{nt:liou}%
+The same happens on a much larger family. A Liouville metric on the torus is one of the form
+$(P(x)+Q(y))(dx^2+dy^2)$ with $P$ and $Q$ smooth, periodic and $P+Q>0$; tori of revolution and flat tori are of this
+form.
+
+\begin{proposition}\label{prop:liou}
+On every torus with a Liouville metric there are a first integral $I$ of the geodesic flow and a smooth function $\Phi$
+such that the signed measure $\Phi(I)\,L$ is not zero, is invariant, and has zero density on $M$ and zero current.
+\end{proposition}
+\begin{proof}
+Since $\min P+\min Q=\min(P+Q)>0$, moving a constant from $Q$ to $P$ we may suppose $\min P=\min Q=\delta>0$. Write a
+unit vector as $(P+Q)^{-1/2}(\cos\theta,\sin\theta)$. Then $I=Q\cos^2\theta-P\sin^2\theta$ is constant along geodesics.
+Since $-P\le I\le Q$, a geodesic stays where $Q\ge I$ and $P\ge-I$ (\cref{fig:bands}).
+Since $I$ does not change when $\theta$ is replaced by $-\theta$ or by $\pi-\theta$, the current of $\Phi(I)\,L$ is
+zero. Its density at $(x,y)$ is a multiple of the mean of $\Phi(a+b\cos s)$ over $s$, where
+$a=\tfrac12(Q(y)-P(x))$ and $b=\tfrac12(P(x)+Q(y))$.
+
+Take an even smooth $\Gamma\neq0$ with support in $(-\delta,\delta)$, let $W(z,t)$, $z\in\R^2$, solve the wave equation
+$W_{tt}=\Delta_zW$ with $W(z,0)=\Gamma(|z|)$ and $W_t(z,0)=0$, and put $\Phi(t)=W(0,t)$. The function
+$(z,w)\mapsto W(z,w_1)$ on $\R^2\times\R^2$ satisfies $\Delta_zW=\Delta_wW$, so Asgeirsson's mean value theorem
+\cite{Asgeirsson} gives
+\[
+\frac1{2\pi}\int_0^{2\pi}\Phi(a+b\cos s)\,ds=\frac1{2\pi}\int_0^{2\pi}W\big((b\cos s,b\sin s),a\big)\,ds .
+\]
+Here $b-|a|=\min(P(x),Q(y))\ge\delta$. So the disc of radius $|a|$ about a point of the circle $|z|=b$ does not meet
+the support of the data, and the right-hand side vanishes by finite speed of propagation (\cref{fig:speed}). Hence the
+density is zero. With $a=0$ and $b=\rho$ the same identity says that the mean of $\Phi(\rho\cos s)$ is $\Gamma(\rho)$.
+So $\Phi$ is not zero on $[-\delta,\delta]$, every value of which $I$ takes, and $\Phi(I)\,L\neq0$.
+\end{proof}
+
+The last identity shows that $\Phi$ is the function which solves Abel's equation in the proof of \cref{prop:tor}: that
+formula is Poisson's solution of the wave equation at the origin. Giving $\Gamma(|z|)$ as the initial velocity instead,
+with $W(z,0)=0$, produces odd functions $\Phi$ with the same property.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!20] (0,1.1) rectangle (4,2.9);
+\draw (0,0) rectangle (4,4);
+\node[below] at (2,0) {$I>0$: the band $Q(y)\ge I$};
+\draw[thick,blue!60!black] plot[domain=0:4,samples=121] (\x,{2+0.85*sin(\x*270)});
+\fill[red!20] (6.1,0) rectangle (7.9,4);
+\draw (5,0) rectangle (9,4);
+\node[below] at (7,0) {$I<0$: the band $P(x)\ge-I$};
+\draw[thick,red!70!black] plot[domain=0:4,samples=121] ({7+0.85*sin(\x*270)},\x);
+\end{tikzpicture}
+\caption{The torus of a Liouville metric, schematically. A geodesic with a given value of the integral $I$ is confined to
+a band, in one direction or the other according to the sign of $I$. The measure $\Phi(I)\,L$ gives these families of
+geodesics weights of both signs.}
+\label{fig:bands}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15]
+\fill[gray!30] (0,0) circle (1);
+\draw[dashed] (0,0) circle (2.2);
+\draw[thick,blue!60!black] (35:2.2) circle (0.9);
+\draw[thick] (0,0) -- (35:2.2) node[pos=0.48,above,sloped] {$b$};
+\draw[thick,blue!60!black] (35:2.2) -- ++(-40:0.9) node[pos=0.6,above right] {$|a|$};
+\draw[thick] (0,0) -- (180:1) node[midway,above] {$\delta$};
+\fill (0,0) circle (0.05) node[below] {$0$};
+\fill (35:2.2) circle (0.05) node[above] {$z$};
+\node at (250:0.62) {data};
+\node[left] at (160:2.2) {$|z|=b$};
+\end{tikzpicture}
+\caption{The proof of \cref{prop:liou}. The data of the wave live in the shaded disc of radius $\delta$. Its value at a
+point $z$ of the circle of radius $b$, at time $a$, depends only on the data in the disc of radius $|a|$ about $z$.
+Since $b-|a|\ge\delta$ the two discs do not overlap, so the wave is zero there.}
+\label{fig:speed}
+\end{figure}
+
+\emph{A measure, not a distribution.} On a surface of genus at least two and negative curvature there are invariant
+distributions with no density and no current whose degree two part is a given holomorphic quadratic differential
+\cite[Theorem~5.7 of the arXiv version]{PSU}; see also \cite{BLP}. So \cref{thm:main} fails for distributions. The proof uses that $\nu$ is a measure in
+\cref{sec:point,sec:hardy}: the weak type bounds and the Hardy space both need it.
+
+\emph{Dimension two.} On the round spheres $S^{2n}$, $n\ge2$, there are nonzero even invariant signed measures
+with zero projection \cite{Sutton}.
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item Which surfaces have the property of \cref{thm:main}? It fails on every torus with a Liouville metric, tori of revolution
+and flat tori among them (\cref{prop:tor,prop:liou}), and holds on every sphere (\cref{rem:sphere}), with or without ergodicity. Is there a
+torus whose geodesic flow is not ergodic and which has it, and what happens in genus two and higher without
+ergodicity? On every complete oriented surface the argument of \cref{sec:point}
+shows that the pointwise conjugate function $h$ is invariant under the flow, and $\nu=0$ as soon as $h=0$. When there
+are invariant functions other than the constants, the Hardy space argument does not give $h=0$.
+\item Negatively curved manifolds of dimension three and higher: which fibre moments determine an invariant measure?
+The recursion \eqref{eq:rec} no longer gives the next mode from the previous ones, because $\eta_-$ is not elliptic on a
+mode of a higher dimensional fibre, and the Hardy space argument uses a circle. By \cref{prop:dim} no finite number
+of moments does so with a modulus of continuity better than logarithmic.
+\item What is the modulus of continuity in \cref{cor:stab}? On surfaces of negative curvature it is worse than every power
+and at best logarithmic (\cref{prop:noratevar,prop:log}). In curvature $-1$ \cref{thm:rate} gives $C/\sqrt{\log(1/t)}$ for two arbitrary invariant measures
+with close densities and currents, and no bound better than $c/\log(1/t)$ holds. Is the exponent $1/2$ or $1$, what
+happens in variable curvature, and for ergodic flows which are not Anosov? The proof of \cref{cor:stab} is by
+compactness and carries no modulus. In general an upper bound would need the step of \cref{thm:main} where ergodicity makes the
+conjugate function vanish, for a function which is only nearly invariant.
+\item Which measures on $M$ are densities of invariant measures? The argument shows that a density has at most one
+symmetric measure behind it, and constructs none: it starts from a given invariant measure and yields no condition on a
+measure on $M$ which would produce one.
+\end{enumerate}
+
+\section*{Code and data availability}
+The paper uses no computation. The figures are drawn from the formulas in their captions and in the source file, which
+is at \url{https://github.com/yspennstate/density-and-current-invariant-measure}. Math
+Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain
+research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large\section*{Declaration of generative AI and AI-assisted technologies}\par\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet
+5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain
+framework~\cite{BrainFramework} under the author's direction, proposed the statements and proofs and wrote the text. Other agents running Claude Sonnet
+5.6 checked the proofs. The
+paper builds on the fibre Fourier analysis of Guillemin and Kazhdan~\cite{GK}, the commutator identity of Pestov and
+Uhlmann~\cite{PestovUhlmann} and the work of Han on uniform projections~\cite{Han}; those results are theirs. The author
+set the research direction. The author takes full
+responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{Adachi} M.~Adachi, Weighted Bergman spaces of a domain with Levi-flat boundary, \emph{Trans. Amer. Math.
+Soc.} \textbf{374} (2021), 7499--7524. \href{https://doi.org/10.1090/tran/8471}{doi:10.1090/tran/8471}.
+\bibitem{Asgeirsson} L.~Asgeirsson, \"Uber eine Mittelwertseigenschaft von L\"osungen homogener linearer
+partieller Differentialgleichungen 2.\ Ordnung mit konstanten Koeffizienten, \emph{Math. Ann.} \textbf{113}
+(1937), 321--346. \href{https://doi.org/10.1007/BF01571637}{doi:10.1007/BF01571637}.
+\bibitem{BarthStockmann} M.~Barth and H.-J.~St\"ockmann, Current and vortex statistics in microwave billiards,
+\emph{Phys. Rev. E} \textbf{65} (2002), 066208.
+\bibitem{BinneyTremaine} J.~Binney and S.~Tremaine, \emph{Galactic Dynamics}, second edition, Princeton University
+Press, 2008. \href{https://doi.org/10.1515/9781400828722}{doi:10.1515/9781400828722}.
+\bibitem{BLP} J.~Bohr, T.~Lefeuvre and G.~P.~Paternain, Invariant distributions and the transport twistor space of closed
+surfaces, \emph{J. Lond. Math. Soc.} \textbf{109} (2024),
+\href{https://doi.org/10.1112/jlms.12894}{doi:10.1112/jlms.12894},
+\href{https://arxiv.org/abs/2301.07391}{arXiv:2301.07391}.
+\bibitem{CrokeSharafutdinov} C.~B.~Croke and V.~A.~Sharafutdinov, Spectral rigidity of a compact negatively curved
+manifold, \emph{Topology} \textbf{37} (1998), 1265--1273.
+
+\bibitem{Dolgopyat} D.~Dolgopyat, On decay of correlations in Anosov flows, \emph{Ann. of Math. (2)} \textbf{147}
+(1998), 357--390. \href{https://doi.org/10.2307/121012}{doi:10.2307/121012}.
+\bibitem{Duren} P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Academic Press, 1970.
+\bibitem{Eddington} A.~S.~Eddington, The distribution of stars in globular clusters, \emph{Mon. Not. R. Astron. Soc.}
+\textbf{76} (1916), 572--585. \href{https://doi.org/10.1093/mnras/76.7.572}{doi:10.1093/mnras/76.7.572}.
+\bibitem{FeffermanStein} C.~Fefferman and E.~M.~Stein, $H^p$ spaces of several variables, \emph{Acta Math.}
+\textbf{129} (1972), 137--193. \href{https://doi.org/10.1007/BF02392215}{doi:10.1007/BF02392215}.
+\bibitem{Flaminio} L.~Flaminio, Une remarque sur les distributions invariantes par les flots g\'eod\'esiques des
+surfaces, \emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{315} (1992), 735--738.
+\bibitem{FlaminioForni} L.~Flaminio and G.~Forni, Invariant distributions and time averages for horocycle flows,
+\emph{Duke Math. J.} \textbf{119} (2003), 465--526.
+\href{https://doi.org/10.1215/S0012-7094-03-11932-8}{doi:10.1215/S0012-7094-03-11932-8}.
+\bibitem{GK} V.~Guillemin and D.~Kazhdan, Some inverse spectral results for negatively curved 2-manifolds,
+\emph{Topology} \textbf{19} (1980), 301--312.
+\bibitem{Guillarmou} C.~Guillarmou, Invariant distributions and $X$-ray transform for Anosov flows, \emph{J. Differential
+Geom.} \textbf{105} (2017), 177--208. \href{https://doi.org/10.4310/jdg/1486522813}{doi:10.4310/jdg/1486522813}. arXiv:1408.4732.
+\bibitem{GuillarmouLefeuvre} C.~Guillarmou and T.~Lefeuvre, The marked length spectrum of Anosov manifolds,
+\emph{Ann. of Math. (2)} \textbf{190} (2019), 321--344.
+
+\bibitem{Han} X.~Han, Invariant measures with uniform projection on surfaces and billiards, 2026.
+\href{https://arxiv.org/abs/2611.18817}{arXiv:2611.18817}.
+\bibitem{HJJL} R.~Hovila, E.~J\"arvenp\"a\"a, M.~J\"arvenp\"a\"a and F.~Ledrappier, Singularity of projections of
+2-dimensional measures invariant under the geodesic flow, \emph{Comm. Math. Phys.} \textbf{312} (2012), 127--136.
+\href{https://arxiv.org/abs/1104.2687}{arXiv:1104.2687}.
+\bibitem{KKW} A.~Katok, G.~Knieper and H.~Weiss, Formulas for the derivative and critical points of topological entropy
+for Anosov and geodesic flows, \emph{Comm. Math. Phys.} \textbf{138} (1991), 19--31.
+\bibitem{KochRulandSalo} H.~Koch, A.~R\"uland and M.~Salo, On instability mechanisms for inverse problems,
+\emph{Ars Inveniendi Analytica} (2025), revised paper no.~1. doi:10.15781/kvf0-ds86.
+
+\bibitem{Liverani} C.~Liverani, On contact Anosov flows, \emph{Ann. of Math.} \textbf{159} (2004), 1275--1312.
+\bibitem{LiuUres} X.~Liu and R.~Ur\'es, A smooth closing lemma for geodesic flows on closed surfaces, 2026.
+\href{https://arxiv.org/abs/2612.39613}{arXiv:2612.39613}.
+\bibitem{LL} F.~Ledrappier and E.~Lindenstrauss, On the projections of measures invariant under the geodesic flow,
+\emph{Int. Math. Res. Not.} \textbf{2003}, no.~9, 511--526.
+\bibitem{PSU} G.~P.~Paternain, M.~Salo and G.~Uhlmann, Spectral rigidity and invariant distributions on Anosov surfaces,
+\emph{J. Differential Geom.} \textbf{98} (2014), 147--181.
+\href{https://arxiv.org/abs/1208.4943}{arXiv:1208.4943}.
+\bibitem{ParryPollicott} W.~Parry and M.~Pollicott, \emph{Zeta functions and the periodic orbit structure of
+hyperbolic dynamics}, Ast\'erisque \textbf{187--188} (1990).
+\bibitem{PestovUhlmann} L.~Pestov and G.~Uhlmann, Two dimensional compact simple Riemannian manifolds are boundary
+distance rigid, \emph{Ann. of Math.} \textbf{161} (2005), 1093--1110.
+\bibitem{Ratner} M.~Ratner, The rate of mixing for geodesic and horocycle flows, \emph{Ergodic Theory Dynam. Systems}
+\textbf{7} (1987), 267--288. \href{https://doi.org/10.1017/S0143385700004004}{doi:10.1017/S0143385700004004}.
+\bibitem{Riesz} M.~Riesz, Eine trigonometrische Interpolationsformel und einige Ungleichungen f\"ur Polynome
+(1914), in \emph{Collected Papers}, Springer, 130--144. \href{https://doi.org/10.1007/978-3-642-37535-4_13}{doi:10.1007/978-3-642-37535-4\_13}.
+\bibitem{Rees} M.~Rees, Checking ergodicity of some geodesic flows with infinite Gibbs measure,
+\emph{Ergodic Theory Dynam. Systems} \textbf{1} (1981), 107--133.
+\bibitem{Sutton} C.~J.~Sutton, Measures invariant under the geodesic flow and their projections, 2003.
+\href{https://arxiv.org/abs/math/0302072}{arXiv:math/0302072}.
+\bibitem{Zygmund} A.~Zygmund, \emph{Trigonometric Series}, third edition, Cambridge University Press, 2002.
+\bibitem{Zworski} M.~Zworski, \emph{Semiclassical Analysis}, American Mathematical Society, 2012.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\newpage
+\section*{Table of notation}
+{\small\renewcommand{\arraystretch}{1.25}\linespread{1.18}\selectfont
+\begin{longtable}{p{0.17\linewidth}p{0.50\linewidth}p{0.15\linewidth}p{0.06\linewidth}}
+symbol & meaning & defined in & page\\ \hline
+\endhead
+$M$, $g$, $SM$ & closed oriented surface, its metric, its unit tangent bundle & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:flow]{\pageref*{nt:flow}} \\
+$g_t$, $X$, $\pi$, $L$ & geodesic flow, its generator, projection to $M$, normalised Liouville measure & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:flow]{\pageref*{nt:flow}} \\
+$\nu$, $\pi_*\nu$, $J_\nu$ & finite signed invariant measure on $SM$, its density and current & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:dens]{\pageref*{nt:dens}} \\
+$R$ & reversal of the direction of the unit vector, $v$ to $-v$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[nt:rev]{\pageref*{nt:rev}} \\
+$U$, $\lambda$, $\theta$ & isothermal chart, conformal factor, fibre angle & \hyperref[sec:notation]{Section~\ref*{sec:notation}} & \hyperref[nt:chart]{\pageref*{nt:chart}} \\
+$\eta_+$, $\eta_-$ & the parts of $X$ which raise and lower the degree & \hyperref[sec:notation]{Section~\ref*{sec:notation}} & \hyperref[nt:eta]{\pageref*{nt:eta}} \\
+$H$, $X_\perp$, $J$ & fibre Hilbert transform; derivative in the direction $Jv$ & \hyperref[sec:notation]{Section~\ref*{sec:notation}} & \hyperref[nt:hilbert]{\pageref*{nt:hilbert}} \\
+$\mu_j$ & the moment $\pi_*(e^{ij\theta}\nu)$ of degree $j$ & \hyperref[sec:notation]{Section~\ref*{sec:notation}} & \hyperref[nt:mu]{\pageref*{nt:mu}} \\
+$\sigma_j$ & the weighted moment $e^{-\lambda}\mu_j$ & \hyperref[sec:smooth]{Section~\ref*{sec:smooth}} & \hyperref[nt:sigma]{\pageref*{nt:sigma}} \\
+$\tau_x$ & fibre measure of $\nu$ over $x$ & \hyperref[sec:point]{Section~\ref*{sec:point}} & \hyperref[nt:tau]{\pageref*{nt:tau}} \\
+$P_r$, $Q_r$, $q_r$ & Poisson average in the fibre, $HP_r$, its kernel & \hyperref[sec:point]{Section~\ref*{sec:point}} & \hyperref[nt:poisson]{\pageref*{nt:poisson}} \\
+$D_r$, $d_r$ & $H-Q_r$ and its kernel & \hyperref[sec:point]{Section~\ref*{sec:point}} & \hyperref[nt:dr]{\pageref*{nt:dr}} \\
+$S_\eps$, $S'$, $U_t$ & smoothing on $SM$, $U_{-T}S_\eps U_T$, composition with $g_t$ & \hyperref[sec:point]{Section~\ref*{sec:point}} & \hyperref[nt:smoothing]{\pageref*{nt:smoothing}} \\
+$R_s$, $k$ & rotation of the fibres by $s$, kernel of $S'$ & \hyperref[sec:point]{Section~\ref*{sec:point}} & \hyperref[nt:rot]{\pageref*{nt:rot}} \\
+$b$, $V$ & strength of the magnetic field, rotation field of the fibres & \hyperref[sec:magnetic]{Section~\ref*{sec:magnetic}} & \hyperref[nt:mag]{\pageref*{nt:mag}} \\
+$r$, $I$, $\psi$ & profile of a torus of revolution, Clairaut integral, angle with the meridian & \hyperref[sec:assume]{Section~\ref*{sec:assume}} & \hyperref[nt:clair]{\pageref*{nt:clair}} \\
+$\Phi$, $\Gamma$ & function of the Clairaut integral and its averages over a fibre & \hyperref[sec:assume]{Section~\ref*{sec:assume}} & \hyperref[nt:clair]{\pageref*{nt:clair}} \\
+$P$, $Q$, $\delta$, $W$ & the two functions of a Liouville metric, their common minimum after a shift, and the wave with $\Phi(t)=W(0,t)$ & \hyperref[sec:assume]{Section~\ref*{sec:assume}} & \hyperref[nt:liou]{\pageref*{nt:liou}} \\
+$\mu_n$ & invariant probability measures or normalised geodesic arcs, in the stability statement & \hyperref[sec:cons]{Section~\ref*{sec:cons}} & \hyperref[nt:stab]{\pageref*{nt:stab}} \\
+$\xi$, $\mu_\sigma$ & a degree two function from a quadratic differential, equilibrium states & \hyperref[sec:cons]{Section~\ref*{sec:cons}} & \hyperref[nt:norate]{\pageref*{nt:norate}} \\
+$u_j$, $h_j$ & normalised eigenfunctions of the Laplacian and their small parameters & \hyperref[sec:cons]{Section~\ref*{sec:cons}} & \hyperref[nt:eigen]{\pageref*{nt:eigen}} \\
+$\mu_s^{\pm}$ & two mixtures of the equilibrium states & \hyperref[sec:cons]{Section~\ref*{sec:cons}} & \hyperref[nt:mixtures]{\pageref*{nt:mixtures}} \\
+$P_N$, $Q_N$, $T_n$ & two invariant measures and the Taylor coefficients of $\mu_\sigma$ & \hyperref[sec:cons]{Section~\ref*{sec:cons}} & \hyperref[nt:log]{\pageref*{nt:log}} \\
+$\theta_k$, $\sigma_k$, $c_k$ & nodes and weights of the interpolation formula & \hyperref[sec:cons]{Section~\ref*{sec:cons}} & \hyperref[nt:log]{\pageref*{nt:log}} \\
+$\ell$, $\pi_k^*$, $\pi_{k*}$ & half the bound on the degree of the moments, the pull back of tensors of rank $k$ and its adjoint & \hyperref[sec:cons]{Section~\ref*{sec:cons}} & \hyperref[nt:dim]{\pageref*{nt:dim}} \\
+$\Theta$, $\Upsilon$, $\mathcal P$, $T$ & a trace free divergence free tensor, the solution of $\mathcal P\Upsilon=\Theta$, and the derivative of $\mu_\sigma$ & \hyperref[sec:cons]{Section~\ref*{sec:cons}} & \hyperref[nt:dim]{\pageref*{nt:dim}} \\
+$h$, $c$ & pointwise conjugate function and its constant value & \hyperref[sec:point]{Section~\ref*{sec:point}} & \hyperref[nt:h]{\pageref*{nt:h}} \\
+$F_x$ & Herglotz transform of $\tau_x$ & \hyperref[sec:hardy]{Section~\ref*{sec:hardy}} & \hyperref[nt:F]{\pageref*{nt:F}} \\
+$e_k$, $a_k$, $\Lambda$ & unit vector of degree $k$ in an irreducible representation, the ladder constants, Laplace eigenvalue & \hyperref[sec:rate]{Section~\ref*{sec:rate}} & \hyperref[nt:reps]{\pageref*{nt:reps}} \\
+$\rho$, $\rho_1$, $\rho_2$ & $\mu-\nu$ and its two parts & \hyperref[sec:rate]{Section~\ref*{sec:rate}} & \hyperref[nt:split]{\pageref*{nt:split}} \\
+$[u]_k$ & part of $u$ of degree $k$ & \hyperref[sec:rate]{Section~\ref*{sec:rate}} & \hyperref[nt:deg]{\pageref*{nt:deg}} \\
+$t$, $j$, $N$ & size of the defect in the data, order of the norm of the data, order of the norm of $\varphi$ & \hyperref[sec:rate]{Section~\ref*{sec:rate}} & \hyperref[nt:rate]{\pageref*{nt:rate}} \\
+$\Xi$, $Y_r$, $S_\eps$ & holomorphic function of the discrete part, the rest, smoothing operator & \hyperref[sec:rate]{Section~\ref*{sec:rate}} & \hyperref[nt:xi]{\pageref*{nt:xi}} \\
+$n_*$, $r_*$ & cut off and radius & \hyperref[sec:rate]{Section~\ref*{sec:rate}} & \hyperref[nt:nstar]{\pageref*{nt:nstar}} \\
+$G$, $K$ & function on the hyperbolic plane and the disc, function of two points & \hyperref[sec:rate]{Section~\ref*{sec:rate}} & \hyperref[nt:K]{\pageref*{nt:K}} \\
+$\kappa_y$, $Q$, $I(\ell)$ & $K$ seen from $y$, its normalised derivative, integral of the square root of $Q$ over pairs at distance $\ell$ & \hyperref[sec:rate]{Section~\ref*{sec:rate}} & \hyperref[nt:K]{\pageref*{nt:K}} \\
+$\delta$, $n_0$ & the small parameter, the last cut off & \hyperref[sec:rate]{Section~\ref*{sec:rate}} & \hyperref[nt:delta]{\pageref*{nt:delta}} \\
+$\bar\mu$, $\varphi_T$, $\delta_t$ & symmetrised measure, time average, $(\log(1/t))^{-1/2}$ & \hyperref[sec:rate]{Section~\ref*{sec:rate}} & \hyperref[nt:bar]{\pageref*{nt:bar}} \\
+\end{longtable}}
+
+\end{document}
